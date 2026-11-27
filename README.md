@@ -4,7 +4,7 @@ JavaFX로 만든 Windows x64용 AI 계정 연결·사용량 관리 앱의 배포
 
 [최신 배포 Release](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest) · [Releases](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
 
-현재 배포 버전은 **1.0.4**, Java 런타임을 제외한 약 9.21MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+현재 배포 버전은 **1.0.5**, Java 런타임을 제외한 약 9.29MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
 
 ## 실행 환경
 
@@ -35,6 +35,16 @@ JavaFX와 Gson은 `lib`에 포함되어 있습니다. Java 런타임·CLI 실행
 
 EXE는 JAVA_HOME·PATH·Java 등록 정보·일반적인 설치 폴더에서 Java를 탐색하고 버전과 x64 여부를 확인합니다. 일반적인 설치에서는 JAVA_HOME 설정이 필수는 아닙니다. 특수한 설치 위치를 찾지 못하면 JAVA_HOME을 해당 PC의 Java 설치 폴더로 설정한 뒤 다시 실행하세요.
 
+## 작업표시줄 고정
+
+EXE·JavaFX 프로세스·메인 창·바로가기는 **CodeFeel.AIOffice** AppUserModelID와 같은 아이콘을 사용합니다. 앱 실행 시 사용자 시작 메뉴에도 같은 ID·아이콘의 EXE 바로가기를 등록합니다. 실행 중인 앱 아이콘을 우클릭해 **작업표시줄에 고정**한 뒤 종료·재실행하세요. 앱은 자동 고정하거나 기존 고정을 해제하지 않습니다.
+
+이전 버전의 Java/javaw.exe 자체를 고정했다면 그 고정을 한 번 해제하고 새 앱 아이콘을 고정합니다. 고정한 뒤 설치 폴더 경로와 EXE 이름을 유지하세요. 업데이트는 같은 경로에 파일을 교체하며 새 업데이트기는 기존 배포 LNK와 작업표시줄 고정 파일을 보존합니다. 폴더를 이동하면 새 위치에서 다시 고정해야 합니다.
+
+1.0.4 이하의 업데이트기는 이번 배포 LNK를 한 번 교체할 수 있습니다. 기존 LNK 보존 기능은 1.0.5 이상 업데이트기부터 적용됩니다. 동일 설치 폴더의 중복 앱 실행은 기존 잠금으로 제한합니다. 임시 업데이트 창은 작업표시줄에 표시하지 않습니다.
+
+JNI Windows 구성 요소와 PNG는 JAR 내부에, ICO는 EXE에 포함했습니다. Java 런타임은 포함하지 않았습니다. 작업표시줄의 실제 그룹화·고정·다시 실행·업데이트 후 유지 여부는 **휴먼 테스트 대기** 상태입니다. 컴파일·파일 해시·형식·아이콘·바로가기 메타데이터만 확인했으며 AI가 앱·고정·자동 업데이트를 실행하지 않았습니다.
+
 ## 자동 업데이트
 
 EXE 실행 시 [최신 Release API](https://api.github.com/repos/CodeFeel-Repo/AI-Office-Release/releases/latest)를 조회해 현재보다 높은 정식 버전을 찾습니다. ZIP과 내부 파일의 SHA-256·버전·구성을 확인한 뒤 파일을 교체하고 앱을 다시 시작합니다. 확인·다운로드 중 **이번에는 건너뛰기**로 기존 버전을 실행할 수 있습니다. 인터넷 연결 실패 시 현재 버전으로 실행하며, 교체 오류는 백업으로 복원합니다.
@@ -43,7 +53,7 @@ EXE 실행 시 [최신 Release API](https://api.github.com/repos/CodeFeel-Repo/A
 
 `update-manifest.json`을 EXE·JAR·lib와 함께 유지하세요. 다음 배포도 버전을 높이고 같은 버전 태그와 `AI-Office-Release-<버전>-windows-x64.zip` 자산을 정식 Release로 게시해야 합니다. main 업로드만으로 자동 업데이트되지 않습니다.
 
-상단 CodeFeel AI Office 이름 바로 오른쪽에 실행 중인 앱 버전을 표시합니다. 이 배포본의 표시는 v1.0.4이며 pom.xml에서 준비한 JAR 버전 정보·EXE 메타데이터·업데이트 검증 목록과 일치합니다.
+상단 CodeFeel AI Office 이름 바로 오른쪽에 실행 중인 앱 버전을 표시합니다. 이 배포본의 표시는 v1.0.5이며 pom.xml에서 준비한 JAR 버전 정보·EXE 메타데이터·업데이트 검증 목록과 일치합니다.
 
 ## 주요 기능
 
@@ -83,7 +93,7 @@ Gemini 로그인과 사용량 조회는 같은 탐색 로직을 사용합니다.
 
 ## 배포 파일 구성
 
-배포 폴더는 아래 **10개 파일**, 약 **9.21MiB**입니다. `README.md`는 별도의 저장소 안내문입니다.
+배포 폴더는 아래 **10개 파일**, 약 **9.29MiB**입니다. `README.md`는 별도의 저장소 안내문입니다.
 
 ```text
 AI-Office_Release/

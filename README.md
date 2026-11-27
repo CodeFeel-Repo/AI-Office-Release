@@ -4,7 +4,7 @@ JavaFX로 만든 Windows x64용 AI 계정 연결·사용량 관리 앱의 배포
 
 [최신 배포 Release](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest) · [Releases](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
 
-현재 배포 버전은 **1.0.2**, Java 런타임을 제외한 약 9.21MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 이번 버전부터 포함됩니다.
+현재 배포 버전은 **1.0.3**, Java 런타임을 제외한 약 9.21MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
 
 ## 실행 환경
 
@@ -52,6 +52,7 @@ EXE 실행 시 [최신 Release API](https://api.github.com/repos/CodeFeel-Repo/A
 - 어두운 테마, 창 크기에 맞춘 배치, 시작 로딩 창
 - 메인 로딩 창은 화면 준비만 담당하며 AI 인증 완료를 기다리지 않음
 - ChatGPT·Gemini 이름 옆에서 각 연결·인증·사용량 조회 상태를 로딩 아이콘으로 표시
+- 상단 절전 버튼 왼쪽에 PC 현재 시간 기준 24시간제 시계 (YYYY-MM-DD HH:MM:SS)
 - 상단 S0·S0 Idle·S1·S2·S3·S4·S5 전원 아이콘과 실행 확인창
 
 Home은 계정 연결과 사용량 확인 화면입니다. 메시지 입력·대화 기능은 제공하지 않습니다. 전원 기능은 해당 PC의 Windows 지원 여부와 권한에 따르며 확인창에서 사용자가 요청할 때만 실행합니다.
@@ -96,6 +97,8 @@ AI-Office_Release/
         ├── javafx-controls-17.0.17-win.jar
         └── javafx-graphics-17.0.17-win.jar
 ```
+
+시계는 소수초 없이 1초마다 갱신하고, 좁은 창에서는 시계·절전 버튼 묶음을 브랜드 아래 줄에 배치합니다. 최소화 중에는 갱신을 멈추고 복원 시 현재 시간으로 표시합니다.
 
 ## 문제 해결과 휴먼 테스트
 

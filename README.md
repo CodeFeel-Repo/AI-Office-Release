@@ -4,17 +4,18 @@ JavaFX로 만든 Windows x64용 AI 계정 연결·사용량 관리 앱의 배포
 
 [최신 배포 파일 ZIP](https://github.com/CodeFeel-Repo/AI-Office-Release/archive/refs/heads/main.zip) · [기존 Releases](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
 
-현재 main은 **Java 런타임을 제외한 약 9MiB의 LNK 배포본**입니다. `CodeFeel AI Office.lnk`가 설치된 `javaw.exe`를 직접 실행합니다. BAT·CMD·EXE·실행 설정 스크립트는 없습니다. 기존 v1.0.1 Release ZIP은 이번 업로드로 갱신되지 않으므로 위의 최신 ZIP을 받으세요.
+현재 main은 **Java 런타임을 제외한 약 9MiB의 EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 기존 v1.0.1 Release ZIP은 이번 업로드로 갱신되지 않으므로 위의 최신 ZIP을 받으세요.
 
 ## 실행 환경
 
 | 항목 | 요구 사항 |
 | --- | --- |
 | 운영체제 | Windows 10/11 x64 |
+| EXE 실행 환경 | .NET Framework 4.x |
 | Java | 별도로 설치한 Java 17 이상(x64) |
-| Java 설정 | JAVA_HOME을 해당 PC의 Java 설치 폴더로 설정 |
-| 실행 방식 | 파일 탐색기에서 배포 폴더 안의 LNK 직접 더블클릭 |
-| 파일 유지 | LNK·JAR·lib를 함께 유지 |
+| Java 탐색 | JAVA_HOME·PATH·Java 등록 정보·일반적인 설치 폴더. 특수한 위치는 JAVA_HOME 지정 |
+| 실행 방식 | EXE 또는 같은 폴더의 상대경로 LNK 실행 |
+| 파일 유지 | LNK·EXE·JAR·lib를 함께 유지 |
 | ChatGPT 연결 | 공식 Codex CLI 설치 및 ChatGPT 계정 인증 |
 | Gemini 연결 | 공용 Antigravity CLI(`agy.exe`) 설치 및 Google 계정 인증 |
 | 네트워크 | 계정 인증·사용량 조회 시 인터넷 연결 |
@@ -24,14 +25,15 @@ JavaFX와 Gson은 `lib`에 포함되어 있습니다. Java 런타임·CLI 실행
 ## 다운로드 및 실행
 
 1. [최신 ZIP](https://github.com/CodeFeel-Repo/AI-Office-Release/archive/refs/heads/main.zip)을 다운로드합니다. 저장소의 **Code > Download ZIP**도 같은 파일입니다.
-2. ZIP 전체를 원하는 로컬 폴더에 압축 해제합니다. LNK·JAR·`lib`를 함께 유지하세요.
+2. ZIP 전체를 원하는 로컬 폴더에 압축 해제합니다. LNK·EXE·JAR·`lib`를 함께 유지하세요.
 3. Java 17 이상(x64)을 별도로 설치합니다.
-4. `JAVA_HOME`을 Java 설치 폴더로 설정합니다. `bin`이나 `javaw.exe`까지 붙이지 않습니다. 새로 설정했다면 로그아웃·로그인하여 탐색기에 적용하세요.
-5. **파일 탐색기에서 배포 폴더를 열고 그 안의 `CodeFeel AI Office.lnk`를 직접 실행**합니다. 필요한 경우 브라우저에서 계정 로그인을 완료합니다.
+4. `CodeFeel AI Office.lnk` 또는 `CodeFeel AI Office.exe`를 실행합니다. 필요한 경우 브라우저에서 계정 로그인을 완료합니다.
 
-LNK 실행 대상은 **`%JAVA_HOME%\bin\javaw.exe`**입니다. 앱은 `.\CodeFeel-AI-Office.jar`, 라이브러리는 `.\lib\...` 상대경로로 지정하며 고정된 **시작 위치는 비워 둡니다**. 제작 PC의 배포 폴더를 고정하지 않지만, Java 실행 대상 자체가 파일 상대경로인 구성은 아닙니다.
+실행 구조는 **LNK → `.\CodeFeel AI Office.exe` → 설치된 Java → 앱 JAR**입니다. LNK는 javaw.exe를 직접 실행하지 않으며 고정된 시작 위치나 JVM 인수를 저장하지 않습니다. EXE는 자신의 위치를 기준으로 앱과 라이브러리 경로를 구성하므로 호출 시 작업 폴더에 의존하지 않습니다.
 
-**상대경로는 호출 시 작업 폴더에 의존합니다.** LNK만 바탕화면으로 옮기거나 시작 메뉴·작업표시줄에 고정하거나 다른 프로그램에서 호출하면 JAR를 찾지 못할 수 있습니다. 모든 호출 방식에서 자동으로 위치를 추적하는 완전한 상대경로 구성은 아닙니다. 그런 경우 LNK 속성의 **시작 위치**를 실제 배포 폴더로 지정할 수 있지만, 그 설정은 절대경로입니다. ZIP 안에서 직접 실행하지 마세요.
+**폴더 전체를 이동하면 시작 위치를 수정할 필요가 없습니다.** LNK만 바탕화면 등으로 꺼내지 말고 LNK·EXE·앱 JAR·lib를 같은 구성으로 유지하세요. EXE 하나만 복사하는 단일 파일 배포는 아닙니다. ZIP 안에서 직접 실행하지 말고 전체를 압축 해제하세요.
+
+EXE는 JAVA_HOME·PATH·Java 등록 정보·일반적인 설치 폴더에서 Java를 탐색하고 버전과 x64 여부를 확인합니다. 일반적인 설치에서는 JAVA_HOME 설정이 필수는 아닙니다. 특수한 설치 위치를 찾지 못하면 JAVA_HOME을 해당 PC의 Java 설치 폴더로 설정한 뒤 다시 실행하세요.
 
 ## 주요 기능
 
@@ -69,11 +71,12 @@ Gemini 로그인과 사용량 조회는 같은 탐색 로직을 사용합니다.
 
 ## 배포 파일 구성
 
-배포 폴더는 아래 **8개 파일**, 약 **9MiB**입니다. `README.md`는 별도의 저장소 안내문입니다.
+배포 폴더는 아래 **9개 파일**, 약 **9MiB**입니다. `README.md`는 별도의 저장소 안내문입니다.
 
 ```text
 AI-Office_Release/
 ├── CodeFeel AI Office.lnk
+├── CodeFeel AI Office.exe
 ├── CodeFeel-AI-Office.jar
 ├── Gson-LICENSE.txt
 ├── README.txt
@@ -87,9 +90,9 @@ AI-Office_Release/
 
 ## 문제 해결과 휴먼 테스트
 
-- Java를 찾지 못하면 Java 17 이상(x64) 설치 여부와 `%JAVA_HOME%\bin\javaw.exe`의 존재를 확인하세요.
-- JAR를 찾지 못하면 ZIP 전체 압축 해제 여부, LNK·앱 JAR·`lib` 구성, 호출 시 작업 폴더를 확인하세요. 탐색기에서 배포 폴더 안의 LNK를 직접 실행하는 조건입니다.
+- Java를 찾지 못하면 Java 17 이상(x64) 설치 여부를 확인하세요. 특수한 설치 위치는 JAVA_HOME을 해당 Java 폴더로 설정하세요.
+- 필수 파일이 없으면 ZIP 전체 압축 해제 여부와 LNK·EXE·앱 JAR·`lib` 구성을 확인하세요. LNK는 같은 폴더의 EXE를 찾아야 합니다.
 - CLI가 없으면 각 계정 카드의 오류와 설치·경로 안내를 확인하세요. 설치·환경 변수 변경 후 앱을 다시 실행합니다.
 - 사용량은 한도 대비 **사용한 비율**이며 잔여량이 아닙니다. 조회 실패는 `조회 불가`로 표시합니다.
 
-컴파일·패키징·파일 및 바로가기 메타데이터 확인만 수행했습니다. AI는 앱·CLI 실행·로그인·전원 명령·자동 기능 테스트를 수행하지 않았습니다. 다른 PC에서의 앱 표시·계정 연결·사용량 조회와 폴더 이동 후 실행은 사용자가 직접 확인하세요.
+컴파일·패키징·PE 형식·파일 및 바로가기 메타데이터 확인만 수행했습니다. AI는 EXE·앱·CLI 실행·로그인·전원 명령·자동 기능 테스트를 수행하지 않았습니다. 다른 PC에서의 앱 표시·계정 연결·사용량 조회와 폴더 이동 후 EXE·LNK 실행은 사용자가 직접 확인하세요.

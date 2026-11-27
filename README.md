@@ -4,7 +4,7 @@ JavaFX로 만든 Windows x64용 AI 계정 연결·사용량 관리 앱의 배포
 
 [최신 배포 Release](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest) · [Releases](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
 
-현재 배포 버전은 **1.0.3**, Java 런타임을 제외한 약 9.21MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+현재 배포 버전은 **1.0.4**, Java 런타임을 제외한 약 9.21MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
 
 ## 실행 환경
 
@@ -43,8 +43,11 @@ EXE 실행 시 [최신 Release API](https://api.github.com/repos/CodeFeel-Repo/A
 
 `update-manifest.json`을 EXE·JAR·lib와 함께 유지하세요. 다음 배포도 버전을 높이고 같은 버전 태그와 `AI-Office-Release-<버전>-windows-x64.zip` 자산을 정식 Release로 게시해야 합니다. main 업로드만으로 자동 업데이트되지 않습니다.
 
+상단 CodeFeel AI Office 이름 바로 오른쪽에 실행 중인 앱 버전을 표시합니다. 이 배포본의 표시는 v1.0.4이며 pom.xml에서 준비한 JAR 버전 정보·EXE 메타데이터·업데이트 검증 목록과 일치합니다.
+
 ## 주요 기능
 
+- 상단 앱 이름 오른쪽에 실행 중인 버전 표시
 - ChatGPT 계정으로 공식 Codex CLI 연결
 - Google 계정으로 공용 Antigravity CLI의 Gemini 연결
 - 앱 시작 시 저장된 인증 확인과 사용량 자동 조회

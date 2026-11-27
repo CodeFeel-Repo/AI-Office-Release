@@ -2,16 +2,16 @@
 
 JavaFX로 만든 Windows x64용 AI 계정 연결·사용량 관리 앱의 배포 저장소입니다.
 
-[최신 배포 파일 ZIP](https://github.com/CodeFeel-Repo/AI-Office-Release/archive/refs/heads/main.zip) · [기존 Releases](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
+[최신 배포 Release](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest) · [Releases](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
 
-현재 main은 **Java 런타임을 제외한 약 9MiB의 EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 기존 v1.0.1 Release ZIP은 이번 업로드로 갱신되지 않으므로 위의 최신 ZIP을 받으세요.
+현재 배포 버전은 **1.0.2**, Java 런타임을 제외한 약 9.21MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 이번 버전부터 포함됩니다.
 
 ## 실행 환경
 
 | 항목 | 요구 사항 |
 | --- | --- |
 | 운영체제 | Windows 10/11 x64 |
-| EXE 실행 환경 | .NET Framework 4.x |
+| EXE 실행 환경 | .NET Framework 4.8 이상 |
 | Java | 별도로 설치한 Java 17 이상(x64) |
 | Java 탐색 | JAVA_HOME·PATH·Java 등록 정보·일반적인 설치 폴더. 특수한 위치는 JAVA_HOME 지정 |
 | 실행 방식 | EXE 또는 같은 폴더의 상대경로 LNK 실행 |
@@ -24,7 +24,7 @@ JavaFX와 Gson은 `lib`에 포함되어 있습니다. Java 런타임·CLI 실행
 
 ## 다운로드 및 실행
 
-1. [최신 ZIP](https://github.com/CodeFeel-Repo/AI-Office-Release/archive/refs/heads/main.zip)을 다운로드합니다. 저장소의 **Code > Download ZIP**도 같은 파일입니다.
+1. [최신 Release](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest)에서 `AI-Office-Release-<버전>-windows-x64.zip`을 다운로드합니다. 자동 업데이트용 ZIP은 Release 자산입니다.
 2. ZIP 전체를 원하는 로컬 폴더에 압축 해제합니다. LNK·EXE·JAR·`lib`를 함께 유지하세요.
 3. Java 17 이상(x64)을 별도로 설치합니다.
 4. `CodeFeel AI Office.lnk` 또는 `CodeFeel AI Office.exe`를 실행합니다. 필요한 경우 브라우저에서 계정 로그인을 완료합니다.
@@ -34,6 +34,14 @@ JavaFX와 Gson은 `lib`에 포함되어 있습니다. Java 런타임·CLI 실행
 **폴더 전체를 이동하면 시작 위치를 수정할 필요가 없습니다.** LNK만 바탕화면 등으로 꺼내지 말고 LNK·EXE·앱 JAR·lib를 같은 구성으로 유지하세요. EXE 하나만 복사하는 단일 파일 배포는 아닙니다. ZIP 안에서 직접 실행하지 말고 전체를 압축 해제하세요.
 
 EXE는 JAVA_HOME·PATH·Java 등록 정보·일반적인 설치 폴더에서 Java를 탐색하고 버전과 x64 여부를 확인합니다. 일반적인 설치에서는 JAVA_HOME 설정이 필수는 아닙니다. 특수한 설치 위치를 찾지 못하면 JAVA_HOME을 해당 PC의 Java 설치 폴더로 설정한 뒤 다시 실행하세요.
+
+## 자동 업데이트
+
+EXE 실행 시 [최신 Release API](https://api.github.com/repos/CodeFeel-Repo/AI-Office-Release/releases/latest)를 조회해 현재보다 높은 정식 버전을 찾습니다. ZIP과 내부 파일의 SHA-256·버전·구성을 확인한 뒤 파일을 교체하고 앱을 다시 시작합니다. 확인·다운로드 중 **이번에는 건너뛰기**로 기존 버전을 실행할 수 있습니다. 인터넷 연결 실패 시 현재 버전으로 실행하며, 교체 오류는 백업으로 복원합니다.
+
+자동 업데이트가 없는 기존 EXE는 **이번 배포본으로 폴더 전체를 한 번 직접 교체**해야 합니다. 로그인 정보·시스템 Java·공용 CLI는 업데이트하지 않습니다. 설치 폴더와 LOCALAPPDATA 쓰기 권한이 필요하며 관리자 권한을 자동 요청하지 않습니다. 업데이트 중 생긴 `.codefeel-update` 폴더는 임의로 삭제하지 마세요.
+
+`update-manifest.json`을 EXE·JAR·lib와 함께 유지하세요. 다음 배포도 버전을 높이고 같은 버전 태그와 `AI-Office-Release-<버전>-windows-x64.zip` 자산을 정식 Release로 게시해야 합니다. main 업로드만으로 자동 업데이트되지 않습니다.
 
 ## 주요 기능
 
@@ -71,7 +79,7 @@ Gemini 로그인과 사용량 조회는 같은 탐색 로직을 사용합니다.
 
 ## 배포 파일 구성
 
-배포 폴더는 아래 **9개 파일**, 약 **9MiB**입니다. `README.md`는 별도의 저장소 안내문입니다.
+배포 폴더는 아래 **10개 파일**, 약 **9.21MiB**입니다. `README.md`는 별도의 저장소 안내문입니다.
 
 ```text
 AI-Office_Release/
@@ -80,6 +88,7 @@ AI-Office_Release/
 ├── CodeFeel-AI-Office.jar
 ├── Gson-LICENSE.txt
 ├── README.txt
+├── update-manifest.json
 └── lib/
     ├── gson-2.11.0.jar
     └── javafx/

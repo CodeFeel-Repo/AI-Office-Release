@@ -14,7 +14,7 @@ LNK만 바탕화면 등으로 꺼내지 마세요. LNK·EXE·앱 JAR·lib를 함
 EXE 하나만 복사해 실행하는 단일 파일 배포는 아닙니다. ZIP 안에서 직접 실행하지 마세요.
 
 다른 PC에서 실행하는 조건
-- Windows 10/11 x64 및 .NET Framework 4.x
+- Windows 10/11 x64 및 .NET Framework 4.8 이상
 - Java 17 이상(x64)을 별도로 설치해야 합니다. Java 런타임은 동봉하지 않습니다.
 - EXE는 JAVA_HOME, PATH, Java 등록 정보, 일반적인 설치 폴더에서 Java를 탐색합니다.
 - 일반적인 설치는 JAVA_HOME 설정이 필수는 아닙니다.
@@ -32,7 +32,18 @@ lib\javafx\javafx-controls-17.0.17-win.jar
 lib\javafx\javafx-graphics-17.0.17-win.jar
 Gson-LICENSE.txt
 README.txt
-총 9개 파일, 약 9MiB입니다. BAT·CMD·실행용 PS1·Java 런타임을 동봉하지 않습니다.
+update-manifest.json
+총 10개 파일입니다. BAT·CMD·실행용 PS1·Java 런타임을 동봉하지 않습니다.
+
+자동 업데이트
+- EXE 실행 시 https://api.github.com/repos/CodeFeel-Repo/AI-Office-Release/releases/latest 를 확인합니다.
+- 새 정식 버전의 ZIP을 검증하고 파일을 교체한 뒤 앱을 다시 시작합니다.
+- 확인·다운로드 중 '이번에는 건너뛰기'로 기존 버전을 실행할 수 있습니다.
+- 인터넷 연결 실패 시 기존 버전으로 실행하며, 교체 오류 시 이전 파일로 복원합니다.
+- 설치 폴더에 쓰기 권한이 필요합니다. 관리자 권한을 자동 요청하지 않습니다.
+- 로그인 정보와 PC에 설치된 Java·Codex·Antigravity CLI는 업데이트하지 않습니다.
+- 교체 중 강제 종료된 경우 다음 실행에서 복원을 시도합니다. .codefeel-update 폴더를 임의로 지우지 마세요.
+- 기존 자동 업데이트 미지원 EXE는 새 배포본으로 한 번 직접 교체해야 합니다.
 
 계정 연결
 - ChatGPT: 해당 PC에 공식 Codex CLI 설치 및 ChatGPT 계정 인증
@@ -40,7 +51,7 @@ README.txt
 - Gemini 브라우저가 열리지 않으면 수동 로그인 → Google 인증 → 일회용 코드 입력을 사용합니다.
 - 로그인·사용량 조회에는 인터넷 연결이 필요합니다. 개인 로그인 정보와 CLI 실행 파일은 동봉하지 않습니다.
 
-컴파일·패키징·PE 형식·바로가기 메타데이터·파일 구성 확인만 수행했습니다.
-AI는 EXE·앱·CLI·실제 인증·전원 명령·자동 기능 테스트를 실행하지 않았습니다.
+배포 생성 시 컴파일·패키징과 파일 구성·해시·바로가기 메타데이터만 확인합니다.
+AI는 앱·EXE·CLI·실제 인증·전원 명령·업데이트 기능 테스트를 실행하지 않습니다.
 휴먼 테스트: 다른 Windows x64 PC에서 전체 폴더를 복사해 EXE와 LNK를 각각 실행하고,
 앱 표시·로그인·사용량 조회를 확인하세요. 폴더를 이동한 뒤에도 두 실행 방법을 직접 확인하세요.

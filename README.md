@@ -4,16 +4,17 @@ JavaFX로 만든 Windows x64용 AI 계정 연결·사용량 관리 앱의 배포
 
 [최신 배포 파일 ZIP](https://github.com/CodeFeel-Repo/AI-Office-Release/archive/refs/heads/main.zip) · [기존 Releases](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
 
-현재 main은 **Java 런타임을 제외한 약 9MiB의 경량 배포본**입니다. BAT·CMD·바로가기 설정 스크립트는 없습니다. 위의 최신 ZIP을 받으세요. 기존 v1.0.1 Release ZIP은 이번 업로드로 갱신되지 않습니다.
+현재 main은 **Java 런타임을 제외한 약 9MiB의 EXE 배포본**입니다. `CodeFeel AI Office.exe`를 실행하세요. BAT·CMD·LNK·바로가기 설정 스크립트는 없습니다. 기존 v1.0.1 Release ZIP은 이번 업로드로 갱신되지 않으므로 위의 최신 ZIP을 받으세요.
 
 ## 실행 환경
 
 | 항목 | 요구 사항 |
 | --- | --- |
 | 운영체제 | Windows 10/11 x64 |
+| EXE 실행 환경 | .NET Framework 4.x |
 | Java | 별도로 설치한 Java 17 이상(x64) |
-| 환경 변수 | `JAVA_HOME`을 해당 PC의 Java 설치 폴더로 설정 |
-| 배포 위치 | 기본 `C:\02.Java\AI-Office_Release`. 다른 위치는 바로가기의 시작 위치 수정 |
+| Java 탐색 | JAVA_HOME·PATH·Java 등록 정보·일반적인 설치 폴더. 특수한 위치는 JAVA_HOME 지정 |
+| 배포 위치 | 원하는 로컬 폴더. EXE·JAR·lib를 함께 유지 |
 | ChatGPT 연결 | 공식 Codex CLI 설치 및 ChatGPT 계정 인증 |
 | Gemini 연결 | 공용 Antigravity CLI(`agy.exe`) 설치 및 Google 계정 인증 |
 | 네트워크 | 계정 인증·사용량 조회 시 인터넷 연결 |
@@ -23,14 +24,13 @@ JavaFX와 Gson은 `lib`에 포함되어 있습니다. Java 런타임·CLI 실행
 ## 다운로드 및 실행
 
 1. [최신 ZIP](https://github.com/CodeFeel-Repo/AI-Office-Release/archive/refs/heads/main.zip)을 다운로드합니다. 저장소의 **Code > Download ZIP**도 같은 파일입니다.
-2. ZIP 전체를 압축 해제하고 배포 파일을 `C:\02.Java\AI-Office_Release`에 둡니다. JAR와 `lib` 폴더를 함께 유지하세요.
-3. Java 17 이상(x64)을 설치하고 `JAVA_HOME` 환경 변수를 **이 PC의 Java 설치 폴더**로 설정합니다. `bin`이나 `javaw.exe`까지 붙이지 않습니다.
-4. 환경 변수를 새로 설정했다면 로그아웃·로그인하여 Windows 탐색기에 적용합니다.
-5. `CodeFeel AI Office.lnk`를 실행합니다. 필요한 경우 브라우저에서 계정 로그인을 완료합니다.
+2. ZIP 전체를 원하는 로컬 폴더에 압축 해제합니다. EXE·JAR·`lib`를 함께 유지하세요.
+3. Java 17 이상(x64)을 별도로 설치합니다.
+4. `CodeFeel AI Office.exe`를 실행합니다. 필요한 경우 브라우저에서 계정 로그인을 완료합니다.
 
-바로가기는 **`%JAVA_HOME%\bin\javaw.exe`를 직접 실행**합니다. Java 설치 위치가 PC마다 달라도 각 PC의 `JAVA_HOME`을 사용합니다. JAR·라이브러리 경로는 바로가기의 **시작 위치**를 기준으로 한 상대경로입니다.
+EXE는 **자신의 폴더를 기준으로 JAR와 라이브러리 경로를 구성**하고, 설치된 Java의 `javaw.exe`를 콘솔 창 없이 실행합니다. JAVA_HOME·PATH·Java 등록 정보·일반적인 설치 폴더에서 Java를 탐색하고 버전과 x64 여부를 확인합니다. 일반적인 설치는 JAVA_HOME 설정이 필수는 아닙니다. 특수한 설치 위치를 찾지 못하면 JAVA_HOME을 Java 설치 폴더로 설정하세요.
 
-**다른 폴더에 배치했다면 바로가기 우클릭 → 속성 → 시작 위치를 실제 배포 폴더로 바꾸세요.** 폴더를 아무 위치로 옮겨도 자동으로 실행되는 구성은 아닙니다. ZIP 안에서 직접 실행하지 마세요.
+**배포 폴더 전체를 옮기면 LNK의 시작 위치를 수정할 필요가 없습니다.** EXE 하나로 모든 파일을 합친 구성은 아니므로 EXE만 따로 복사하지 마세요. ZIP 안에서 직접 실행하지 말고 전체를 압축 해제하세요.
 
 ## 주요 기능
 
@@ -68,7 +68,7 @@ Gemini 로그인과 사용량 조회는 같은 탐색 로직을 사용합니다.
 
 ```text
 AI-Office_Release/
-├── CodeFeel AI Office.lnk
+├── CodeFeel AI Office.exe
 ├── CodeFeel-AI-Office.jar
 ├── Gson-LICENSE.txt
 ├── README.txt
@@ -82,9 +82,9 @@ AI-Office_Release/
 
 ## 문제 해결과 휴먼 테스트
 
-- 바로가기 대상이 없으면 `JAVA_HOME\bin\javaw.exe`가 존재하는지 확인하세요. Java는 17 이상 x64여야 합니다.
-- 클릭해도 반응이 없으면 바로가기의 시작 위치, 전체 압축 해제 여부, 앱 JAR와 `lib` 구성을 확인하세요.
+- Java를 찾지 못하면 Java 17 이상(x64) 설치 여부를 확인하세요. 특수한 설치 위치는 JAVA_HOME을 해당 Java 폴더로 설정하세요.
+- 필수 파일이 없으면 ZIP 전체 압축 해제 여부와 EXE·앱 JAR·`lib` 구성을 확인하세요. Java가 없거나 실행에 실패하면 오류 안내를 표시합니다.
 - CLI가 없으면 각 계정 카드의 오류와 설치·경로 안내를 확인하세요. 설치·환경 변수 변경 후 앱을 다시 실행합니다.
 - 사용량은 한도 대비 **사용한 비율**이며 잔여량이 아닙니다. 조회 실패는 `조회 불가`로 표시합니다.
 
-컴파일·패키징·파일 확인만 수행했습니다. AI는 앱 실행·로그인·전원 명령·자동 기능 테스트를 수행하지 않았습니다. 다른 PC에서의 앱 표시·계정 연결·사용량 조회는 사용자가 직접 확인하세요.
+컴파일·패키징·파일 형식 확인만 수행했습니다. AI는 EXE·앱 실행·로그인·전원 명령·자동 기능 테스트를 수행하지 않았습니다. 다른 PC에서의 앱 표시·계정 연결·사용량 조회는 사용자가 직접 확인하세요.

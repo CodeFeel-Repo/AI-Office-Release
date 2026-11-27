@@ -1,0 +1,5 @@
+*.exe -text
+*.lnk -text
+*.jar -text
+*.txt -text
+update-manifest.json -text

@@ -2,7 +2,9 @@
 
 JavaFX로 만든 Windows x64용 AI 계정 연결·사용량 관리 앱의 배포 저장소입니다.
 
-[최신 Release](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest) · [v1.0.1 ZIP 다운로드](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/download/v1.0.1/AI-Office-Release-1.0.1-windows-x64.zip) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
+[최신 배포 파일 ZIP](https://github.com/CodeFeel-Repo/AI-Office-Release/archive/refs/heads/main.zip) · [기존 Releases](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
+
+**다른 PC에서 실행되지 않는 바로가기 문제를 수정했습니다.** 최신 ZIP 전체를 압축 해제하고 `Create-Shortcut.bat`을 먼저 실행하세요. 기존 `v1.0.1` Release ZIP에는 이 생성 파일이 없으므로 위의 **최신 배포 파일 ZIP**을 사용하세요.
 
 ## 주요 기능
 
@@ -33,12 +35,13 @@ Antigravity CLI의 Windows 기본 설치 위치는 `%LOCALAPPDATA%\agy\bin`입�
 
 ## 다운로드 및 실행
 
-1. [Releases](https://github.com/CodeFeel-Repo/AI-Office-Release/releases)에서 `AI-Office-Release-1.0.1-windows-x64.zip`을 다운로드합니다.
+1. [최신 배포 파일 ZIP](https://github.com/CodeFeel-Repo/AI-Office-Release/archive/refs/heads/main.zip)을 다운로드합니다. 저장소의 **Code > Download ZIP**도 같은 파일입니다.
 2. ZIP 전체를 압축 해제합니다. JAR와 `lib` 폴더를 함께 유지하세요.
-3. `AI-Office_Release` 폴더 안의 `CodeFeel AI Office.lnk`를 실행합니다.
-4. 추가 인증이 필요하면 브라우저에서 로그인을 완료합니다.
+3. 압축 해제한 폴더의 `Create-Shortcut.bat`을 먼저 실행합니다. 현재 PC의 Java와 폴더 위치로 기존 바로가기를 덮어씁니다.
+4. 생성된 `CodeFeel AI Office.lnk`를 실행합니다.
+5. 추가 인증이 필요하면 브라우저에서 로그인을 완료합니다.
 
-**동봉된 바로가기는 제작 PC의 `C:\02.Java\AI-Office_Release`와 Java 설치 경로를 기준으로 만들어졌습니다.** 다른 PC·다른 위치에 압축 해제했다면 아래 방법으로 바로가기를 갱신하세요. 바로가기는 `javaw.exe`를 직접 실행하며 배치파일·PowerShell을 거쳐 앱을 시작하지 않습니다.
+**동봉된 바로가기는 제작 PC의 `C:\02.Java\AI-Office_Release`와 Java 설치 경로를 기준으로 만들어졌습니다.** 다른 PC에서는 반드시 `Create-Shortcut.bat`부터 실행하세요. Java 17 이상(x64)을 JAVA_HOME·PATH·일반적인 설치 폴더에서 탐색하고, 없으면 설치 안내를 표시합니다. 바로가기 생성 과정에서만 콘솔 창이 표시됩니다. 이후 앱은 `javaw.exe`로 직접 실행됩니다. 폴더 이동·Java 변경 후에는 생성 파일을 다시 실행하세요. 관리자 권한은 필요하지 않습니다.
 
 ### 다른 PC 또는 다른 폴더에서 바로가기 만들기
 
@@ -105,7 +108,7 @@ AI-Office_Release/
         └── javafx-graphics-17.0.17-win.jar
 ```
 
-README는 GitHub 저장소 안내용으로 추가한 문서입니다. 기존 배포 ZIP에는 추가하지 않았으며, 앱 실행에 필요한 파일은 위 6개 구성으로 유지합니다.
+최신 main에는 위 파일 외에 `Create-Shortcut.bat`, `Create-Shortcut.ps1`, `README.txt`를 추가했습니다. 앞의 2개 파일은 사용하는 PC에 맞는 바로가기를 만드는 용도이며, 앱 실행 때마다 실행할 필요는 없습니다. `README.md`는 GitHub 저장소 안내문입니다. 기존 v1.0.1 Release ZIP은 갱신하지 않았습니다.
 
 ## 사용량과 문제 해결
 
@@ -113,6 +116,8 @@ README는 GitHub 저장소 안내용으로 추가한 문서입니다. 기존 배
 - 사용량을 받지 못하면 `조회 불가`와 안내를 표시합니다. 이를 사용량 0%로 취급하지 않습니다.
 - 회전 화살표 아이콘은 사용량 새로고침, 전원 모양 아이콘은 연결 해제입니다.
 - 바로가기로 실행되지 않으면 Java 경로, 바로가기 대상·인수·시작 위치, `lib` 폴더를 확인하세요.
+- 바로가기 대상 경로가 없거나 클릭해도 반응이 없으면 먼저 `Create-Shortcut.bat`을 실행하세요. 생성 실패 시 콘솔 창의 오류를 확인하고 Java 17 이상(x64) 설치와 ZIP 전체 압축 해제 여부를 확인하세요.
+- Java가 특수한 위치에 있으면 배포 폴더에서 `powershell -NoProfile -ExecutionPolicy Bypass -File .\Create-Shortcut.ps1 -JavaHome "C:\Java\jdk-17"`처럼 지정할 수 있습니다.
 - CLI를 찾지 못하면 해당 CLI 설치 위치와 PATH 또는 위 사용자 지정 환경 변수를 확인하세요.
 - 인증·네트워크·사용량 조회 오류는 각 계정 카드의 안내를 확인하세요. 다른 서비스는 독립적으로 연결합니다.
 

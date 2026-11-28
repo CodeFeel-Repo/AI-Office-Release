@@ -4,7 +4,7 @@ JavaFX로 만든 Windows x64용 AI 계정 연결·사용량 관리 앱의 배포
 
 [최신 배포 Release](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest) · [Releases](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
 
-현재 배포 버전은 **1.0.6**, Java 런타임을 제외한 약 9.29MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+현재 배포 버전은 **1.0.7**, Java 런타임을 제외한 약 10.11MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
 
 ## 실행 환경
 
@@ -20,7 +20,7 @@ JavaFX로 만든 Windows x64용 AI 계정 연결·사용량 관리 앱의 배포
 | Gemini 연결 | 공용 Antigravity CLI(`agy.exe`) 설치 및 Google 계정 인증 |
 | 네트워크 | 계정 인증·사용량 조회 시 인터넷 연결 |
 
-JavaFX와 Gson은 `lib`에 포함되어 있습니다. Java 런타임·CLI 실행 파일·개인 로그인 정보는 동봉하지 않습니다.
+JavaFX와 Gson은 `lib`에, SQLite Windows x64 드라이버와 라이선스는 앱 JAR에 포함되어 있습니다. Java 런타임·CLI 실행 파일·개인 로그인 정보는 동봉하지 않습니다.
 
 ## 다운로드 및 실행
 
@@ -53,7 +53,17 @@ EXE 실행 시 [최신 Release API](https://api.github.com/repos/CodeFeel-Repo/A
 
 `update-manifest.json`을 EXE·JAR·lib와 함께 유지하세요. 다음 배포도 버전을 높이고 같은 버전 태그와 `AI-Office-Release-<버전>-windows-x64.zip` 자산을 정식 Release로 게시해야 합니다. main 업로드만으로 자동 업데이트되지 않습니다.
 
-상단 CodeFeel AI Office 이름 바로 오른쪽에 실행 중인 앱 버전을 표시합니다. 이 배포본의 표시는 v1.0.6이며 pom.xml에서 준비한 JAR 버전 정보·EXE 메타데이터·업데이트 검증 목록과 일치합니다.
+상단 CodeFeel AI Office 이름 바로 오른쪽에 실행 중인 앱 버전을 표시합니다. 이 배포본의 표시는 v1.0.7이며 pom.xml에서 준비한 JAR 버전 정보·EXE 메타데이터·업데이트 검증 목록과 일치합니다.
+
+## 네이버 키워드 도구와 설정
+
+왼쪽 트리 메뉴의 키워드 도구에서 연관 키워드와 PC·모바일 검색수·광고 지표를 조회합니다. 정렬·결과 필터·연관 키워드 포함 선택·복사·CSV 저장을 제공합니다. 검색광고 계정에서 발급받은 고객 ID·API Key·Secret Key가 필요합니다.
+
+설정에서 사용자 비밀번호를 만든 뒤 세 인증 값을 암호화하여 저장하면 이후 실행부터 자동으로 불러와 사용합니다. 기존 DB는 기존 비밀번호로 한 번만 불러오면 자동 사용을 준비합니다. 비밀번호 길이·문자 조합 제한은 없고 확인 일치 검사는 유지합니다. Windows 계정·DPAPI·자격 증명 관리자는 사용하지 않습니다.
+
+DB는 `%LOCALAPPDATA%\CodeFeel\settings\settings.db`, 자동 사용용 복호화 키는 같은 폴더의 `settings.key`입니다. **DB와 키 파일을 함께 가진 사람은 인증 정보를 복호화할 수 있습니다.** 개인 DB·키는 배포와 업데이트에 넣지 않습니다. 다른 PC로 옮길 때는 앱을 종료한 뒤 두 파일을 별도로 옮기세요.
+
+v1.0.7은 시계 크기를 고정하고 전원 모드 설명 영역을 확보해 시간 갱신·마우스 이동에 따른 상단 흔들림을 방지하도록 구성했습니다. 실제 앱·조회·저장·재실행·고정·자동 업데이트 동작 검증은 휴먼 테스트 대기입니다.
 
 ## 주요 기능
 

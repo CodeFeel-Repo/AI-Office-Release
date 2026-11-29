@@ -4,7 +4,7 @@ JavaFX로 만든 Windows x64용 AI 계정 연결·사용량 관리 앱의 배포
 
 [최신 배포 Release](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest) · [Releases](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
 
-현재 배포 버전은 **1.0.7**, Java 런타임을 제외한 약 10.11MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+현재 배포 버전은 **1.0.8**, Java 런타임을 제외한 약 10.16MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
 
 ## 실행 환경
 
@@ -18,7 +18,7 @@ JavaFX로 만든 Windows x64용 AI 계정 연결·사용량 관리 앱의 배포
 | 파일 유지 | LNK·EXE·JAR·lib를 함께 유지 |
 | ChatGPT 연결 | 공식 Codex CLI 설치 및 ChatGPT 계정 인증 |
 | Gemini 연결 | 공용 Antigravity CLI(`agy.exe`) 설치 및 Google 계정 인증 |
-| 네트워크 | 계정 인증·사용량 조회 시 인터넷 연결 |
+| 네트워크 | 계정 인증·사용량 조회·머리글 생성 시 인터넷 연결 |
 
 JavaFX와 Gson은 `lib`에, SQLite Windows x64 드라이버와 라이선스는 앱 JAR에 포함되어 있습니다. Java 런타임·CLI 실행 파일·개인 로그인 정보는 동봉하지 않습니다.
 
@@ -53,7 +53,15 @@ EXE 실행 시 [최신 Release API](https://api.github.com/repos/CodeFeel-Repo/A
 
 `update-manifest.json`을 EXE·JAR·lib와 함께 유지하세요. 다음 배포도 버전을 높이고 같은 버전 태그와 `AI-Office-Release-<버전>-windows-x64.zip` 자산을 정식 Release로 게시해야 합니다. main 업로드만으로 자동 업데이트되지 않습니다.
 
-상단 CodeFeel AI Office 이름 바로 오른쪽에 실행 중인 앱 버전을 표시합니다. 이 배포본의 표시는 v1.0.7이며 pom.xml에서 준비한 JAR 버전 정보·EXE 메타데이터·업데이트 검증 목록과 일치합니다.
+상단 CodeFeel AI Office 이름 바로 오른쪽에 실행 중인 앱 버전을 표시합니다. 이 배포본의 표시는 v1.0.8이며 pom.xml에서 준비한 JAR 버전 정보·EXE 메타데이터·업데이트 검증 목록과 일치합니다.
+
+## 블로그 자동화
+
+왼쪽 **블로그 → 자동화**에서 H1 제목과 로그인된 AI 모델을 선택한 뒤 **포스팅 / 생성하기**(두 줄)를 누르면 미리보기의 머리글 박스에 도입 문단을 생성합니다. ChatGPT는 공식 Codex 연결, Gemini는 공용 Antigravity ACP 연결을 재사용합니다. 생성 중 중앙 로딩 레이어를 표시하고, 완료 후 현재 연결된 ChatGPT·Gemini 사용량을 새로고침합니다.
+
+모델 목록은 계정이 제공하는 실제 모델을 서비스별 성능 안내 기준으로 정렬합니다. 모델 선택 아래 원형에는 각 서비스의 남은 사용량 %를 표시합니다. 같은 너비의 **초기화** 버튼은 생성 결과·완료/오류 안내·미리보기 스크롤을 초기화하고 H1·모델·입력 옵션은 유지합니다. H2 본문·이미지 생성·업로드·블로그 게시·생성 이력 저장은 아직 연결하지 않았습니다. 캐릭터·글 길이·톤 옵션은 현재 화면 선택만 유지합니다.
+
+실제 모델 이용·머리글 생성·계정 한도 갱신·초기화·반응형 화면 확인은 휴먼 테스트 대기입니다. 컴파일·패키징 및 파일·메타데이터만 검사했습니다. 앱·CLI·인증·AI 생성·고정·자동 업데이트 기능은 AI가 실행하지 않았습니다.
 
 ## 네이버 키워드 도구와 설정
 
@@ -103,7 +111,7 @@ Gemini 로그인과 사용량 조회는 같은 탐색 로직을 사용합니다.
 
 ## 배포 파일 구성
 
-배포 폴더는 아래 **10개 파일**, 약 **9.29MiB**입니다. `README.md`는 별도의 저장소 안내문입니다.
+배포 폴더는 아래 **10개 파일**, 약 **10.16MiB**입니다. `README.md`는 별도의 저장소 안내문입니다.
 
 ```text
 AI-Office_Release/
@@ -128,6 +136,6 @@ AI-Office_Release/
 - Java를 찾지 못하면 Java 17 이상(x64) 설치 여부를 확인하세요. 특수한 설치 위치는 JAVA_HOME을 해당 Java 폴더로 설정하세요.
 - 필수 파일이 없으면 ZIP 전체 압축 해제 여부와 LNK·EXE·앱 JAR·`lib` 구성을 확인하세요. LNK는 같은 폴더의 EXE를 찾아야 합니다.
 - CLI가 없으면 각 계정 카드의 오류와 설치·경로 안내를 확인하세요. 설치·환경 변수 변경 후 앱을 다시 실행합니다.
-- 사용량은 한도 대비 **사용한 비율**이며 잔여량이 아닙니다. 조회 실패는 `조회 불가`로 표시합니다.
+- Home 막대는 사용한 비율, 자동화 원형은 남은 비율입니다. 원형은 확인된 한도 중 가장 낮은 잔여 비율을 표시하며 조회 불가는 `—`로 구분합니다.
 
 컴파일·패키징·PE 형식·파일 및 바로가기 메타데이터 확인만 수행했습니다. AI는 EXE·앱·CLI 실행·로그인·전원 명령·자동 기능 테스트를 수행하지 않았습니다. 다른 PC에서의 앱 표시·계정 연결·사용량 조회와 폴더 이동 후 EXE·LNK 실행은 사용자가 직접 확인하세요.

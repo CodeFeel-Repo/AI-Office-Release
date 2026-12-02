@@ -4,7 +4,7 @@ JavaFX로 만든 Windows x64용 AI 계정 연결·사용량 관리 앱의 배포
 
 [최신 배포 Release](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest) · [Releases](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
 
-현재 배포 버전은 **1.0.13**, Java 런타임을 제외한 약 10.20MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+현재 배포 버전은 **1.0.14**, Java 런타임을 제외한 약 10.20MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
 
 ## 실행 환경
 
@@ -53,7 +53,7 @@ EXE 실행 시 [최신 Release API](https://api.github.com/repos/CodeFeel-Repo/A
 
 `update-manifest.json`을 EXE·JAR·lib와 함께 유지하세요. 다음 배포도 버전을 높이고 같은 버전 태그와 `AI-Office-Release-<버전>-windows-x64.zip` 자산을 정식 Release로 게시해야 합니다. main 업로드만으로 자동 업데이트되지 않습니다.
 
-상단 CodeFeel AI Office 이름 바로 오른쪽에 실행 중인 앱 버전을 표시합니다. 이 배포본의 표시는 v1.0.13이며 pom.xml에서 준비한 JAR 버전 정보·EXE 메타데이터·업데이트 검증 목록과 일치합니다.
+상단 CodeFeel AI Office 이름 바로 오른쪽에 실행 중인 앱 버전을 표시합니다. 이 배포본의 표시는 v1.0.14이며 pom.xml에서 준비한 JAR 버전 정보·EXE 메타데이터·업데이트 검증 목록과 일치합니다.
 
 ## 좌측 메뉴
 
@@ -74,9 +74,9 @@ Home 아래 **Memo**는 메인 앱과 함께 사용하는 독립 편집 창을 �
 - 저장 버튼·메모 창 닫기·메인 창 닫기로 부모 ID·형제 순서·종류·기존 번호·본문·선택·펼침 상태를 SQLite에 저장합니다. 실패 시 창과 내용을 유지합니다.
 - 기존 DB는 번호와 내용을 보존해 새 트리 테이블로 변환하며 옛 메모·그룹 테이블을 삭제하거나 변경하지 않습니다. 읽기만으로는 DB를 바꾸지 않고 첫 저장 시 새 구조를 원자적으로 기록합니다.
 - DB는 `%LOCALAPPDATA%\CodeFeel\memo\memo.db`이며 배포·자동 업데이트 교체 대상에 포함하지 않습니다. 강제 종료 시 마지막 저장 이후 수정 내용은 복구하지 않습니다.
-- 오른쪽 입력란의 스크롤바·마우스 휠 스크롤은 없으며 긴 본문은 커서·키보드로 편집합니다. 왼쪽 트리 스크롤·창 크기·좌우 폭 조절은 유지합니다. 프롬프트 적용 기능은 아직 없습니다.
+- 오른쪽 입력란은 마우스 휠로 스크롤할 수 있고 본문이 길면 세로 스크롤바가 표시됩니다. 입력란 포커스 상태의 PageUp·PageDown은 커서·선택 영역·본문을 바꾸지 않고 한 페이지씩 이동합니다. 맨 위·아래를 넘지 않으며 조합 키는 기존 동작을 유지합니다. 자동 줄바꿈과 가로 스크롤바 숨김을 유지합니다. 왼쪽 트리 스크롤·창 크기·좌우 폭 조절은 유지하며 프롬프트 적용 기능은 아직 없습니다.
 
-메뉴 애니메이션·Memo 그룹/계층 이동·본문 복사·SQLite 변환/저장/복원은 휴먼 테스트 대기입니다. Java 소스 32개와 EXE 컴파일·패키징 및 파일·메타데이터만 검사했으며 실제 앱은 실행하지 않았습니다.
+메뉴 애니메이션·Memo 그룹/계층 이동·본문 복사·휠/PageUp/PageDown 스크롤·SQLite 변환/저장/복원은 휴먼 테스트 대기입니다. Java 소스 32개와 EXE 컴파일·패키징 및 파일·메타데이터만 검사했으며 실제 앱은 실행하지 않았습니다.
 
 ## 블로그 자동화
 

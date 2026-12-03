@@ -4,7 +4,29 @@ JavaFX로 만든 Windows x64용 AI 계정 연결·사용량 관리 앱의 배포
 
 [최신 배포 Release](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest) · [Releases](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
 
-현재 배포 버전은 **1.0.18**, Java 런타임을 제외한 약 10.42MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+현재 배포 버전은 **1.0.19**, Java 런타임을 제외한 약 10.54MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+
+## 1.0.19 변경 사항
+
+- `AI 작업실 → Video Editor`에 JSON 프로젝트/미디어, 숏폼/롱폼·해상도·FPS, 장면·글자·사진·기본 SVG·도형·레이어 편집을 추가했습니다.
+- 개체 애니메이션·장면 전환·드래그 타임라인, 음원·SRT 자막, 미리보기와 FFmpeg MP4 출력·진행률·취소를 추가했습니다.
+- 재생 버튼과 타임라인을 Video Editor 작업 영역 전체 너비로 배치했습니다.
+- 로컬 Streamable HTTP MCP 서버와 편집/미리보기/렌더링 도구를 추가했습니다. 주소·포트·직접 입력한 토큰은 SQLite에 저장하고 복원합니다. 토큰은 공백 없는 영문·숫자·기호 5~4096자이며 자동 생성하지 않습니다.
+- 기존 계정·사용량·웹 태그·이미지 편집·키워드·Memo·시계·전원과 Java 자동 탐색·업데이트·작업표시줄 구성을 유지합니다.
+
+Java 소스 52개·x64 EXE/DLL 빌드, JAR 앱 클래스 123개, 10개 배포 파일과 manifest/ZIP 해시·버전·상대경로 LNK·공통 앱 ID/아이콘을 정적으로 확인했습니다. 실제 실행·고정·자동 업데이트·편집/영상/MCP는 **휴먼 테스트 대기**입니다. 게시 자산은 `AI-Office-Release-1.0.19-windows-x64.zip`이며 Java 런타임·BAT는 포함하지 않습니다.
+
+## Video Editor 사용하기
+
+1. `AI 작업실 → Video Editor`에서 새 프로젝트를 만들거나 JSON을 불러옵니다. 숏폼은 1080×1920을 선택하고 영상 설정 적용을 누릅니다.
+2. 왼쪽에 장면을 추가하고 글자·사진을 넣어 가운데 화면에서 편집합니다. 오른쪽에서 세부 설정을 적용하고 전체 재생으로 확인합니다. 상단 저장은 편집용 JSON이며 JSON 옆 assets 폴더도 함께 보관합니다.
+3. 음원 재생·완성 영상 저장에는 별도 FFmpeg(libx264/AAC)가 필요합니다. 렌더링 탭에서 설치 경로를 지정·확인하고 MP4 렌더링을 누릅니다. SVG는 기본 도형/경로만 지원하며 지원하지 않는 파일은 PNG로 변환해 사용합니다.
+4. AI 편집은 MCP 탭에서 `토큰 입력 → 설정 저장 → Codex 설정 반영 → 시작` 순서입니다. 서버는 직접 시작해야 합니다. Codex/Gemini에서 연결과 도구 목록을 확인한 뒤 편집을 요청합니다.
+
+MCP 설정은 `%LOCALAPPDATA%\CodeFeel\video\mcp-settings.db`에 보관합니다. 기존 5자 미만 토큰은 불러온 뒤 수정할 수 있습니다. `Codex 설정 반영` 버튼은 사용자 홈의 `.codex/config.toml`(CODEX_HOME 설정 시 해당 폴더)을 백업하고 이 앱의 서버 연결 항목을 갱신합니다. 자동 병합이 어려우면 원본을 보존하고 안내합니다. 설정 불러오기/저장이나 서버 시작만으로 Codex 파일을 수정하지 않습니다. 개인 DB·프로젝트·미디어·Codex 설정/백업과 FFmpeg는 배포/업데이트에 넣지 않습니다.
+
+웹 기능에는 Microsoft Edge WebView2 Runtime, 영상 음원/출력에는 별도 FFmpeg가 필요합니다. 기본 앱은 Java 17 이상(x64)과 .NET Framework 4.8 이상을 사용하며 설치된 Java를 자동 탐색합니다.
+
 
 ## 1.0.18 변경 사항
 
@@ -63,7 +85,7 @@ EXE 실행 시 [최신 Release API](https://api.github.com/repos/CodeFeel-Repo/A
 
 `update-manifest.json`을 EXE·JAR·lib와 함께 유지하세요. 다음 배포도 버전을 높이고 같은 버전 태그와 `AI-Office-Release-<버전>-windows-x64.zip` 자산을 정식 Release로 게시해야 합니다. main 업로드만으로 자동 업데이트되지 않습니다.
 
-상단 CodeFeel AI Office 이름 바로 오른쪽에 실행 중인 앱 버전을 표시합니다. 이 배포본의 표시는 v1.0.18이며 pom.xml에서 준비한 JAR 버전 정보·EXE 메타데이터·업데이트 검증 목록과 일치합니다.
+상단 CodeFeel AI Office 이름 바로 오른쪽에 실행 중인 앱 버전을 표시합니다. 이 배포본의 표시는 v1.0.19이며 pom.xml에서 준비한 JAR 버전 정보·EXE 메타데이터·업데이트 검증 목록과 일치합니다.
 
 ## 좌측 메뉴
 
@@ -89,7 +111,7 @@ Home 아래 **Memo**는 메인 앱과 함께 사용하는 독립 편집 창을 �
 - DB는 `%LOCALAPPDATA%\CodeFeel\memo\memo.db`이며 배포·자동 업데이트 교체 대상에 포함하지 않습니다. 강제 종료 시 마지막 저장 이후 수정 내용은 복구하지 않습니다.
 - 오른쪽 입력란은 마우스 휠로 스크롤할 수 있고 본문이 길면 세로 스크롤바가 표시됩니다. 입력란 포커스 상태의 PageUp·PageDown은 커서·선택 영역·본문을 바꾸지 않고 한 페이지씩 이동합니다. 맨 위·아래를 넘지 않으며 조합 키는 기존 동작을 유지합니다. 자동 줄바꿈과 가로 스크롤바 숨김을 유지합니다. 왼쪽 트리 스크롤·창 크기·좌우 폭 조절은 유지하며 프롬프트 적용 기능은 아직 없습니다.
 
-메뉴 애니메이션·Memo 그룹 본문/첫 줄 제목/계층 이동·본문 복사·휠/PageUp/PageDown 스크롤·SQLite 변환/저장/복원은 휴먼 테스트 대기입니다. Java 소스 41개와 EXE 컴파일·패키징 및 파일·메타데이터만 검사했으며 실제 앱은 실행하지 않았습니다.
+메뉴 애니메이션·Memo 그룹 본문/첫 줄 제목/계층 이동·본문 복사·휠/PageUp/PageDown 스크롤·SQLite 변환/저장/복원은 휴먼 테스트 대기입니다. Java 소스 52개와 EXE 컴파일·패키징 및 파일·메타데이터만 검사했으며 실제 앱은 실행하지 않았습니다.
 
 ## 블로그 자동화
 

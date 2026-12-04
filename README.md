@@ -4,7 +4,18 @@ JavaFX로 만든 Windows x64용 AI 계정 연결·사용량 관리 앱의 배포
 
 [최신 배포 Release](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest) · [Releases](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
 
-현재 배포 버전은 **1.0.19**, Java 런타임을 제외한 약 10.54MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+현재 배포 버전은 **1.0.20**, Java 런타임을 제외한 약 10.56MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+
+## 1.0.20 변경 사항
+
+- 이미지 화면을 `[캔버스] [레이어 목록] [이미지 설정] [기능 아이콘]` 순서로 배치하고 위아래 가로 분할선을 제거했습니다.
+- 캔버스 크기와 선택한 이미지 레이어 크기를 따로 조절하며, 캔버스 변경 시 현재 배율을 유지합니다. PNG 저장의 기본 위치는 시스템 다운로드 폴더입니다.
+- 눈금자에서 안내선을 끌어 만들고 이동·삭제·표시 전환·눈금 맞춤을 지원합니다. 안내선은 PNG 저장에 포함하지 않습니다.
+- 웹 탭 드래그 정렬, 전체 너비 자동 축소, 버튼 겹침 방지와 항상 보이는 `[탭 목록 ▼] [+] [−]` 버튼을 추가했습니다.
+- 기존 기능과 Java 자동 탐색·GUI EXE·상대경로 LNK·공통 AppUserModelID/아이콘·자동 업데이트 구성을 유지합니다. Java 런타임과 BAT는 포함하지 않습니다.
+
+Java 소스 56개·x64 EXE/DLL 빌드, JAR 앱 클래스 128개, 배포 파일 10개와 ZIP/manifest의 해시·크기·버전, 상대경로 LNK·앱 ID·아이콘 메타데이터를 확인했습니다. 실제 앱 실행·다른 PC 실행·편집·작업표시줄 고정·자동 업데이트·업데이트 후 고정/바로가기 유지는 **휴먼 테스트 대기**입니다. ZIP은 `AI-Office-Release-1.0.20-windows-x64.zip`입니다.
+
 
 ## 1.0.19 변경 사항
 
@@ -85,7 +96,7 @@ EXE 실행 시 [최신 Release API](https://api.github.com/repos/CodeFeel-Repo/A
 
 `update-manifest.json`을 EXE·JAR·lib와 함께 유지하세요. 다음 배포도 버전을 높이고 같은 버전 태그와 `AI-Office-Release-<버전>-windows-x64.zip` 자산을 정식 Release로 게시해야 합니다. main 업로드만으로 자동 업데이트되지 않습니다.
 
-상단 CodeFeel AI Office 이름 바로 오른쪽에 실행 중인 앱 버전을 표시합니다. 이 배포본의 표시는 v1.0.19이며 pom.xml에서 준비한 JAR 버전 정보·EXE 메타데이터·업데이트 검증 목록과 일치합니다.
+상단 CodeFeel AI Office 이름 바로 오른쪽에 실행 중인 앱 버전을 표시합니다. 이 배포본의 표시는 v1.0.20이며 pom.xml에서 준비한 JAR 버전 정보·EXE 메타데이터·업데이트 검증 목록과 일치합니다.
 
 ## 좌측 메뉴
 
@@ -111,7 +122,7 @@ Home 아래 **Memo**는 메인 앱과 함께 사용하는 독립 편집 창을 �
 - DB는 `%LOCALAPPDATA%\CodeFeel\memo\memo.db`이며 배포·자동 업데이트 교체 대상에 포함하지 않습니다. 강제 종료 시 마지막 저장 이후 수정 내용은 복구하지 않습니다.
 - 오른쪽 입력란은 마우스 휠로 스크롤할 수 있고 본문이 길면 세로 스크롤바가 표시됩니다. 입력란 포커스 상태의 PageUp·PageDown은 커서·선택 영역·본문을 바꾸지 않고 한 페이지씩 이동합니다. 맨 위·아래를 넘지 않으며 조합 키는 기존 동작을 유지합니다. 자동 줄바꿈과 가로 스크롤바 숨김을 유지합니다. 왼쪽 트리 스크롤·창 크기·좌우 폭 조절은 유지하며 프롬프트 적용 기능은 아직 없습니다.
 
-메뉴 애니메이션·Memo 그룹 본문/첫 줄 제목/계층 이동·본문 복사·휠/PageUp/PageDown 스크롤·SQLite 변환/저장/복원은 휴먼 테스트 대기입니다. Java 소스 52개와 EXE 컴파일·패키징 및 파일·메타데이터만 검사했으며 실제 앱은 실행하지 않았습니다.
+메뉴 애니메이션·Memo 그룹 본문/첫 줄 제목/계층 이동·본문 복사·휠/PageUp/PageDown 스크롤·SQLite 변환/저장/복원은 휴먼 테스트 대기입니다. Java 소스 56개와 EXE 컴파일·패키징 및 파일·메타데이터만 검사했으며 실제 앱은 실행하지 않았습니다.
 
 ## 블로그 자동화
 

@@ -4,7 +4,30 @@ JavaFX로 만든 Windows x64용 AI 계정 연결·사용량 관리 앱의 배포
 
 [최신 배포 Release](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest) · [Releases](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
 
-현재 배포 버전은 **1.0.20**, Java 런타임을 제외한 약 10.56MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+현재 배포 버전은 **1.0.21**, Java 런타임을 제외한 약 11.48MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+
+## 1.0.21 변경 사항
+
+웹·AI 메뉴와 즐겨찾기를 정리하고, 이미지 메타데이터·PSD 텍스트 편집 및 캔버스 직접 입력을 추가한 배포입니다.
+
+- 웹·AI 브라우저는 오른쪽 세로 탭과 맨 위 즐겨찾기 관리 탭을 사용합니다. 탭 추가·삭제·드래그 순서 변경·스크롤을 지원합니다.
+- 웹의 AI 태그 즐겨찾기를 AI 메뉴로 한 번 분리하며 기존 ID·이름·URL·태그·순서를 보존합니다. 각 메뉴는 자신의 즐겨찾기에 저장합니다.
+- 주소창 `이동` 우측의 `추가` 버튼으로 URL·제목을 채운 즐겨찾기 추가 화면을 열고 이름·태그 확인 후 저장합니다.
+- 이미지 열기 기본 경로는 시스템 다운로드 폴더입니다. 메타데이터 보기·수정·삭제와 PNG 텍스트/PSD 앱 전용 XMP 저장을 추가했습니다. 원본은 별도 파일로 저장하여 보존하세요.
+- 레이어 PSD 저장과 텍스트 정보 읽기·편집을 추가했습니다. T 레이어를 선택해 본문·폰트·색상·정렬을 바꾸고 PSD로 다시 저장할 수 있습니다. 레이어 순서는 드래그 또는 ↑·↓로 변경합니다.
+- 텍스트 더블클릭·F2·직접 편집 버튼으로 캔버스에서 입력합니다. Enter는 줄바꿈, Ctrl+Enter/바깥 클릭은 완료, Esc는 세션 취소입니다. 기존 폰트·색상·위치·순서를 유지하고 저장본에는 편집 UI를 넣지 않습니다.
+- 캔버스 너비·높이와 선택 이미지 너비·높이 입력란에서 Enter를 누르면 해당 크기를 적용합니다. 기존 비율 유지·입력 검사·실행 취소·캔버스 배율 유지를 사용합니다.
+- 기존 계정/사용량·키워드·설정·Memo·자동화·Video Editor/MCP·시계·전원 기능과 EXE·바로가기·업데이트 구성을 유지합니다.
+
+PSD 지원 범위: 기본 단일 서식 가로 텍스트와 이미지 레이어입니다. 외부 PSD의 혼합 서식은 첫 스타일로 편집하며 고급 조판·회전·워프·그룹·마스크·스마트 오브젝트·효과의 완전 보존은 지원하지 않습니다. 이미 이미지로 변환된 글자의 원문 복원은 지원하지 않습니다. 원본 사본으로 확인하세요.
+
+`AI-Office-Release-1.0.21-windows-x64.zip` 전체를 압축 해제한 뒤 `CodeFeel AI Office.exe` 또는 같은 폴더의 상대경로 LNK를 실행합니다. Java 17 이상(x64)·.NET Framework 4.8 이상이 필요하고 웹 기능에는 Edge WebView2 Runtime, 계정 연결에는 해당 공식 CLI, 영상 출력에는 FFmpeg가 별도로 필요합니다. Java 런타임·BAT·javaw.exe 직접 실행 바로가기·개인 DB/인증 정보는 포함하지 않습니다.
+
+외부 Java를 탐색하는 Windows x64 GUI EXE 런처를 유지했습니다. EXE·JavaFX·LNK의 AppUserModelID는 `CodeFeel.AIOffice`이며 공통 아이콘과 설치 폴더별 중복 실행 방지를 사용합니다. 자동 업데이트는 같은 설치 경로의 기존 LNK와 고정을 유지하도록 구성했습니다. 업데이트 URL은 `https://api.github.com/repos/CodeFeel-Repo/AI-Office-Release/releases/latest`입니다.
+
+검사 완료: Java 소스 60개·앱 클래스 143개·EXE/DLL 빌드, 배포 파일 10개, EXE/JAR/README/manifest 버전, Java 17 클래스 형식, ZIP/파일 해시·크기, 상대경로 LNK·앱 ID·공통 아이콘·필수 라이브러리/라이선스 포함 여부. ZIP은 11,020,906바이트이며 SHA-256은 `8f8b04548635a0f0b6fb443e4ea929861688ecfe64281cb4ea14aba17329b4e2`입니다.
+
+실제 EXE/LNK 실행·다른 PC 실행·작업표시줄 고정·자동 업데이트 후 고정/바로가기 유지·PSD/한글 직접 편집·웹/AI·SQLite 동작은 **휴먼 테스트 대기**입니다. AI는 앱 실행·자동 기능 테스트를 수행하지 않았습니다.
 
 ## 1.0.20 변경 사항
 
@@ -63,7 +86,7 @@ Java 소스 41개·Windows x64 EXE/DLL 빌드, 10개 배포 파일과 ZIP/manife
 | Gemini 연결 | 공용 Antigravity CLI(`agy.exe`) 설치 및 Google 계정 인증 |
 | 네트워크 | 계정 인증·사용량 조회·머리글 생성 시 인터넷 연결 |
 
-JavaFX와 Gson은 `lib`에, SQLite Windows x64 드라이버와 라이선스는 앱 JAR에 포함되어 있습니다. Java 런타임·CLI 실행 파일·개인 로그인 정보는 동봉하지 않습니다.
+JavaFX와 Gson은 `lib`에, SQLite Windows x64 드라이버·metadata-extractor·XMP Core와 각 라이선스는 앱 JAR에 포함되어 있습니다. Java 런타임·CLI 실행 파일·개인 로그인 정보는 동봉하지 않습니다.
 
 ## 다운로드 및 실행
 
@@ -96,7 +119,7 @@ EXE 실행 시 [최신 Release API](https://api.github.com/repos/CodeFeel-Repo/A
 
 `update-manifest.json`을 EXE·JAR·lib와 함께 유지하세요. 다음 배포도 버전을 높이고 같은 버전 태그와 `AI-Office-Release-<버전>-windows-x64.zip` 자산을 정식 Release로 게시해야 합니다. main 업로드만으로 자동 업데이트되지 않습니다.
 
-상단 CodeFeel AI Office 이름 바로 오른쪽에 실행 중인 앱 버전을 표시합니다. 이 배포본의 표시는 v1.0.20이며 pom.xml에서 준비한 JAR 버전 정보·EXE 메타데이터·업데이트 검증 목록과 일치합니다.
+상단 CodeFeel AI Office 이름 바로 오른쪽에 실행 중인 앱 버전을 표시합니다. 이 배포본의 표시는 v1.0.21이며 pom.xml에서 준비한 JAR 버전 정보·EXE 메타데이터·업데이트 검증 목록과 일치합니다.
 
 ## 좌측 메뉴
 
@@ -122,7 +145,7 @@ Home 아래 **Memo**는 메인 앱과 함께 사용하는 독립 편집 창을 �
 - DB는 `%LOCALAPPDATA%\CodeFeel\memo\memo.db`이며 배포·자동 업데이트 교체 대상에 포함하지 않습니다. 강제 종료 시 마지막 저장 이후 수정 내용은 복구하지 않습니다.
 - 오른쪽 입력란은 마우스 휠로 스크롤할 수 있고 본문이 길면 세로 스크롤바가 표시됩니다. 입력란 포커스 상태의 PageUp·PageDown은 커서·선택 영역·본문을 바꾸지 않고 한 페이지씩 이동합니다. 맨 위·아래를 넘지 않으며 조합 키는 기존 동작을 유지합니다. 자동 줄바꿈과 가로 스크롤바 숨김을 유지합니다. 왼쪽 트리 스크롤·창 크기·좌우 폭 조절은 유지하며 프롬프트 적용 기능은 아직 없습니다.
 
-메뉴 애니메이션·Memo 그룹 본문/첫 줄 제목/계층 이동·본문 복사·휠/PageUp/PageDown 스크롤·SQLite 변환/저장/복원은 휴먼 테스트 대기입니다. Java 소스 56개와 EXE 컴파일·패키징 및 파일·메타데이터만 검사했으며 실제 앱은 실행하지 않았습니다.
+메뉴 애니메이션·Memo 그룹 본문/첫 줄 제목/계층 이동·본문 복사·휠/PageUp/PageDown 스크롤·SQLite 변환/저장/복원은 휴먼 테스트 대기입니다. Java 소스 60개와 EXE 컴파일·패키징 및 파일·메타데이터만 검사했으며 실제 앱은 실행하지 않았습니다.
 
 ## 블로그 자동화
 

@@ -4,7 +4,25 @@ JavaFX로 만든 Windows x64용 AI 계정 연결·사용량 관리 앱의 배포
 
 [최신 배포 Release](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest) · [Releases](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
 
-현재 배포 버전은 **1.0.21**, Java 런타임을 제외한 약 11.48MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+현재 배포 버전은 **1.0.22**, Java 런타임을 제외한 약 11.49MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+
+## 1.0.22 변경 사항
+
+웹 브라우저 캡쳐와 이미지 레이어 복사·붙여넣기를 반영한 Windows x64 배포입니다.
+
+- 웹의 이동 버튼 오른쪽 캡쳐 버튼으로 현재 탭의 브라우저 화면을 클립보드 이미지로 복사하고 완료 팝업을 표시합니다.
+- 이미지 편집기의 레이어 목록에 복사·붙여넣기를 추가했습니다. Ctrl+C/Ctrl+V와 텍스트·폰트·위치·크기·불투명도 유지, 붙여넣기 실행 취소를 지원합니다.
+- 현재 소스의 인스타툰 메뉴·전용 화면 및 관련 생성 코드를 제거한 상태를 배포합니다.
+- 기존 Home 계정/사용량·웹/AI·즐겨찾기·키워드·설정·Memo·자동화·Video Editor/MCP·이미지/PSD 편집·시계·전원 구성을 유지합니다.
+- 외부 Java 자동 탐색 Windows x64 GUI EXE, 상대경로 LNK, 공통 AppUserModelID/아이콘과 자동 업데이트 구성을 유지합니다.
+
+다운로드: AI-Office-Release-1.0.22-windows-x64.zip 전체를 압축 해제하고 CodeFeel AI Office.exe 또는 같은 폴더의 LNK를 실행하세요. Java 17 이상(x64)과 .NET Framework 4.8 이상이 필요합니다. 웹 기능은 Edge WebView2 Runtime, AI 계정 연결은 해당 공식 CLI, 영상 출력은 FFmpeg가 별도로 필요합니다.
+
+Java 런타임·BAT·CMD·실행 스크립트·개인 DB/인증 정보는 포함하지 않습니다. EXE 하나만 복사하는 단일 파일 배포가 아닙니다.
+
+검증 범위: 컴파일, 배포 파일·버전·SHA-256·ZIP·manifest, 상대경로 LNK·AppUserModelID·아이콘·공개 다운로드의 정적 검사. 실제 EXE/LNK 실행·다른 PC 실행·작업표시줄 고정·자동 업데이트 후 고정/바로가기 유지·캡쳐·레이어 편집은 휴먼 테스트 대기입니다. AI는 앱 실행·자동 기능 테스트를 하지 않았습니다.
+
+배포 검사 기록: Java 소스 60개, 앱 클래스 144개, 배포 파일 10개, ZIP 11028955바이트. SHA-256: `8eeb6f05ea924169b2df6f6ca6dd380bb106dcdc22321cfc024d3082cf9912a5`.
 
 ## 1.0.21 변경 사항
 

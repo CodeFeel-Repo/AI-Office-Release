@@ -4,7 +4,27 @@ JavaFX로 만든 Windows x64용 AI 계정 연결·사용량 관리 앱의 배포
 
 [최신 배포 Release](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest) · [Releases](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
 
-현재 배포 버전은 **1.0.22**, Java 런타임을 제외한 약 11.49MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+현재 배포 버전은 **1.0.23**, Java 런타임을 제외한 약 11.53MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+
+## 1.0.23 변경 사항
+
+Video Editor의 슬라이드 애니메이션 편집 기능을 확장한 Windows x64 배포입니다.
+
+- 등장·강조·퇴장·이동·텍스트의 37종 효과와 easing·반복·지연·역재생 설정을 제공합니다.
+- 9개 속성 키프레임, 화면 전환 easing/Zoom, 그룹 해제 시 변환·효과 보존을 추가했습니다.
+- 상세 타임라인·스냅·프레임 이동·트랙 접기, 오디오 반복·개별 듣기, 출력 품질 설정을 확장했습니다.
+- JSON schema 2 저장과 기존 schema 1 읽기, 편집 위치·선택·타임라인 상태 복원을 지원합니다.
+- 새 MCP 도구 이름과 기존 video_ 도구를 함께 제공하고 UI와 공통 편집·검증 경로를 사용합니다.
+- 기존 Home 계정 연결·사용량, 웹/AI·즐겨찾기, 이미지/PSD 편집, Memo·키워드·설정·자동화·시계·전원 기능을 유지합니다.
+
+ZIP 전체를 압축 해제하고 `CodeFeel AI Office.exe` 또는 같은 폴더의 상대경로 바로가기를 실행하세요. Java 17 이상(x64)·.NET Framework 4.8 이상이 필요합니다. Java 런타임과 BAT 파일은 포함하지 않습니다. 런처가 다른 PC의 JAVA_HOME·PATH·레지스트리·표준 설치 경로에서 Java를 탐색합니다. 웹은 Edge WebView2 Runtime, 영상 음원/MP4 출력은 별도 FFmpeg가 필요합니다.
+
+기존 자동 업데이트 지원 배포본은 EXE 실행 시 GitHub Latest를 확인합니다. 설치 경로를 유지해야 기존 작업표시줄 고정과 바로가기를 계속 사용할 수 있습니다. 업데이트 적용 시 기존 배포 폴더의 LNK를 보존합니다. EXE·JavaFX 창·바로가기는 동일한 AppUserModelID와 아이콘을 사용합니다.
+
+빌드·패키지 구성·버전·파일 해시·바로가기 메타데이터를 검사했습니다. 이번 배포의 EXE/LNK 실행·다른 PC 실행·작업표시줄 고정·중복 방지·자동 업데이트 및 실제 영상 편집/MP4 출력은 휴먼 테스트가 필요하며 정상 동작을 확인했다고 표시하지 않습니다. 개인 DB·인증 토큰·제작 프로젝트는 배포에 포함하지 않습니다.
+
+
+배포 검사 기록: Java 소스 62개, 앱 클래스 152개, 배포 파일 10개, ZIP 11070281바이트. SHA-256: `161108964a477a1f8e33dbd132d5aec7a31781ae257faa3c060c87debbecf551`.
 
 ## 1.0.22 변경 사항
 

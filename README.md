@@ -4,7 +4,27 @@ JavaFX로 만든 Windows x64용 AI 계정 연결·사용량 관리 앱의 배포
 
 [최신 배포 Release](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest) · [Releases](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
 
-현재 배포 버전은 **1.0.25**, Java 런타임을 제외한 약 50.20MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+현재 배포 버전은 **1.0.26**, Java 런타임을 제외한 약 50.21MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+
+## 1.0.26 변경 사항
+
+Video Editor 타임라인에서 플레이헤드가 계속 보이도록 자동 스크롤을 추가한 Windows x64 배포입니다.
+
+- 재생 헤드가 좌우 가장자리 32px 안쪽에 들어오면 가로 스크롤이 따라갑니다. 좁은 타임라인에서는 여백을 화면 너비에 맞춰 줄입니다.
+- 재생·시간/프레임/슬라이드 이동·정지·반복, 확대/축소와 창/분할선 너비 변경에 같은 표시 규칙을 적용합니다. 수동 가로 스크롤 시에도 플레이헤드가 표시 범위 밖으로 벗어나지 않도록 보정합니다.
+- 마지막 프레임의 빨간 선이 오른쪽에서 잘리지 않도록 뒤쪽 여백을 확보하고 스크롤 보정에 따른 중첩 그리기를 막습니다. 영상 길이·문서·개체·효과의 시간 값은 변경하지 않습니다.
+- 통합 MCP `codefeel_office`, 이미지·영상 편집, 계정·사용량·Memo·키워드·설정·자동화·웹/AI·즐겨찾기·녹화·시계·전원 기능과 FFmpeg 9.1 포함 구성을 유지합니다.
+
+ZIP 전체를 쓰기 가능한 고정 로컬 폴더에 압축 해제한 뒤 `CodeFeel AI Office.exe` 또는 같은 폴더의 상대경로 LNK를 실행하세요. Windows 10/11 x64, Java 17 이상(x64), .NET Framework 4.8 이상이 필요합니다. 웹 기능에는 Edge WebView2 Runtime이 필요합니다. Java는 JAVA_HOME·PATH·레지스트리·일반 설치 경로에서 자동 탐색합니다. Java 런타임·BAT·CMD·실행용 PS1·javaw.exe 직접 실행 바로가기는 포함하지 않습니다.
+
+자동 업데이트 지원 배포본은 EXE 실행 시 이 저장소의 Latest를 확인합니다. `update-manifest.json`과 기존 10개 파일 구성을 유지합니다. EXE 이름·설치 경로·AppUserModelID `CodeFeel.AIOffice`·아이콘을 유지하며 업데이트기는 기존 배포 LNK와 작업표시줄 고정을 변경하지 않습니다. 고정 후 설치 폴더는 같은 위치에 유지하세요.
+
+컴파일·패키징·버전·파일 해시·x64 PE·상대경로 LNK·앱 ID·아이콘·변경된 타임라인 클래스와 통합 MCP/FFmpeg 리소스 포함을 정적으로 검사합니다. EXE/LNK 실행·다른 PC·작업표시줄 고정·중복 방지·자동 업데이트·플레이헤드 자동 스크롤의 실제 동작 확인은 휴먼 테스트가 필요합니다. 개인 DB·로그인 정보·토큰·이미지·영상 프로젝트는 포함하지 않습니다.
+
+FFmpeg 원본·라이선스·빌드 안내는 앱 JAR의 `com/codefeel/ffmpeg/`에 포함됩니다. 공급자: https://www.gyan.dev/ffmpeg/builds/ · 소스: https://github.com/FFmpeg/FFmpeg/commit/74e4393595
+
+
+배포 검사 기록: Java 소스 68개, 앱 클래스 165개, 배포 파일 10개, ZIP 51508096바이트. SHA-256: `d1dcdb3ff50f8da7fec03e9c4017d510701808b1dbe72fe1787e837255a9f58f`.
 
 ## 1.0.25 변경 사항
 

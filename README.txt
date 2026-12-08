@@ -1,6 +1,7 @@
 CodeFeel AI Office - Java 런타임 제외 EXE + 상대경로 LNK 배포판
 
-배포 버전: 1.0.25
+배포 버전: 1.0.26
+- Video Editor: 플레이헤드가 좌우 가장자리에 가까워지면 타임라인이 자동으로 따라갑니다. 재생·시간 이동·확대/축소·창 크기 변경에 적용하며 마지막 프레임에도 여백을 확보합니다.
 - 통합 MCP: 이미지와 Video Editor가 codefeel_office 단일 서버·설정 창·토큰·로그를 사용합니다. 기본 주소는 http://127.0.0.1:8765/mcp 입니다.
 - 이미지 상단 MCP 또는 Video Editor의 MCP → 통합 MCP 설정 열기에서 설정 저장 → 사용하는 클라이언트 설정 반영 → 시작을 진행하고 클라이언트를 재연결하세요.
 - 기존 영상/이미지 MCP DB를 보존하고 공통 설정을 사용자 LOCALAPPDATA의 CodeFeel\mcp\mcp-settings.db에 저장합니다. 구 클라이언트 항목은 설정 반영 시 백업 후 통합합니다.

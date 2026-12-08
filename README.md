@@ -4,7 +4,28 @@ JavaFX로 만든 Windows x64용 AI 계정 연결·사용량 관리 앱의 배포
 
 [최신 배포 Release](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest) · [Releases](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
 
-현재 배포 버전은 **1.0.23**, Java 런타임을 제외한 약 11.53MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+현재 배포 버전은 **1.0.24**, Java 런타임을 제외한 약 50.18MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+
+## 1.0.24 변경 사항
+
+이미지 작업 탭과 웹·AI 탭 목록/녹화를 추가하고 FFmpeg를 포함한 Windows x64 배포입니다.
+
+- 이미지: 독립 작업 탭 추가/닫기/드래그 정렬, 탭별 레이어·편집 이력·배율 유지, 탭 사이 레이어 복사/붙여넣기를 지원합니다. 미저장 작업 닫기는 확인합니다.
+- 웹·AI: 상단 S5 종료 아이콘 오른쪽 버튼으로 오른쪽 탭 목록 패널 전체를 숨기거나 표시합니다. 열린 페이지·선택·순서를 유지하며 작업 영역 너비를 조절합니다. 상단 도구는 자동 줄바꿈 없이 한 줄을 유지하고 좁은 창에서는 가로 스크롤을 사용합니다.
+- 웹·AI: 캡쳐 오른쪽에 현재 탭 녹화를 추가했습니다. 화면만 무음 MP4/H.264/60fps CFR로 저장하며, 다시 누르면 마무리합니다. 탭·메뉴 전환/페이지 이동/최소화 시 저장을 마무리하고, 저장 중 탭·앱 닫기를 보류합니다. 실제 새 화면 수집이 느리면 마지막 프레임을 반복하므로 모든 프레임이 서로 다른 60fps 움직임을 보장하지 않습니다.
+- FFmpeg 9.1 Windows x64 정적 실행 파일과 원본 GPL v3·빌드/소스 안내를 JAR에 포함했습니다. 녹화·영상 출력·음원 미리 듣기에서 자동 사용합니다. 최초 사용 시 사용자 로컬 캐시에 추출하고 SHA-256을 검사합니다. FFmpeg를 별도 설치할 필요가 없습니다.
+- 기존 Video Editor/MCP·계정·사용량·메모·즐겨찾기·이미지/PSD·키워드·설정·자동화·시계·전원 기능을 유지합니다.
+
+ZIP 전체를 압축 해제한 뒤 `CodeFeel AI Office.exe` 또는 같은 폴더의 상대경로 바로가기로 실행하세요. Windows x64, Java 17 이상(x64), .NET Framework 4.8 이상이 필요합니다. 웹은 Edge WebView2 Runtime을 사용합니다. Java 런타임·BAT·javaw.exe 직접 실행 바로가기는 포함하지 않습니다. FFmpeg가 포함되어 이전보다 배포 용량이 커졌습니다.
+
+자동 업데이트 지원 배포본은 EXE 실행 시 이 저장소의 Latest를 확인합니다. 배포 파일 목록을 유지해 기존 업데이트 검증 형식과 호환되도록 구성했습니다. 설치 폴더를 이동하지 않으면 기존 상대경로 LNK·작업표시줄 고정을 계속 사용할 수 있도록 기존 LNK와 EXE 경로·AppUserModelID·아이콘을 유지합니다. 실제 업데이트·고정 동작은 휴먼 테스트가 필요합니다.
+
+빌드·파일 구성·버전·해시·x64 PE·바로가기/아이콘 메타데이터와 FFmpeg 리소스 포함을 검사했습니다. EXE/LNK 실행·다른 PC·작업표시줄 고정·중복 방지·자동 업데이트·실제 녹화/MP4 출력·FFmpeg 캐시 추출은 AI가 실행하지 않았습니다. 개인 DB·프로젝트·로그인/인증 토큰은 배포하지 않습니다.
+
+FFmpeg 구성: `CodeFeel-AI-Office.jar` 내부 `com/codefeel/ffmpeg/`에 실행 파일·LICENSE.txt·README.txt·SOURCE.txt·버전/해시 정보를 포함합니다. 공급자의 원본 빌드와 라이선스를 유지했습니다. FFmpeg 원본 출처 및 빌드 안내: https://www.gyan.dev/ffmpeg/builds/ · 해당 소스 커밋: https://github.com/FFmpeg/FFmpeg/commit/74e4393595
+
+
+배포 검사 기록: Java 소스 64개, 앱 클래스 159개, 배포 파일 10개, ZIP 51477883바이트. SHA-256: `a281782ccf41d99c42e74ffe4034690e86636ce7534736ef3af7f7aac047ee68`.
 
 ## 1.0.23 변경 사항
 

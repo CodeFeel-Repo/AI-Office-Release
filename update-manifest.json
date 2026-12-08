@@ -1,21 +1,21 @@
 {
   "schema": 1,
-  "version": "1.0.24",
+  "version": "1.0.25",
   "files": [
     {
       "path": "CodeFeel AI Office.exe",
       "size": 59904,
-      "sha256": "46cf00b0c43d322b46105df17181a759b480029f781e972ae04b352679c12d4f"
+      "sha256": "7a5288963e90c55e4c3a3ef8810d5ed78447458b8e9d18ce3afeb290ceaef09c"
     },
     {
       "path": "CodeFeel AI Office.lnk",
       "size": 798,
-      "sha256": "692d4aadcf64c8ebb8e0131d68fa4fd4164b251a88017a7b1ac038e0c0e06795"
+      "sha256": "36ca43405d17c8d1dca6d0678a1124677ddaef89d5a63d3ae471cd96bd5f000e"
     },
     {
       "path": "CodeFeel-AI-Office.jar",
-      "size": 43013892,
-      "sha256": "f122785a92cbe9a0d51cd4b42213326537b50dfbee149328f15b694cd3cf598c"
+      "size": 43043630,
+      "sha256": "c922814c71fcf1b7a98597b86a9693fe12bf06f4ed677e3dc7ae6fc7f1f28b4f"
     },
     {
       "path": "Gson-LICENSE.txt",
@@ -44,8 +44,8 @@
     },
     {
       "path": "README.txt",
-      "size": 18048,
-      "sha256": "e2cfcdfcbd639c36b98236bedd6a01a6ec3204d22857585fb0c4c0bce841e81c"
+      "size": 19199,
+      "sha256": "0940052397518c39a6c26b456eec96cbcd415658fceb7204d415e8447f1d7136"
     }
   ]
 }

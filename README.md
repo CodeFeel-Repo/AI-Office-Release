@@ -4,7 +4,30 @@ JavaFX로 만든 Windows x64용 AI 계정 연결·사용량 관리 앱의 배포
 
 [최신 배포 Release](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest) · [Releases](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
 
-현재 배포 버전은 **1.0.24**, Java 런타임을 제외한 약 50.18MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+현재 배포 버전은 **1.0.25**, Java 런타임을 제외한 약 50.20MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+
+## 1.0.25 변경 사항
+
+이미지와 Video Editor의 MCP를 하나로 통합한 Windows x64 배포입니다.
+
+- 통합 서버 `codefeel_office`에서 기존 영상 도구·호환 별칭과 이미지 편집 도구 22개를 함께 제공합니다. 기본 주소는 `http://127.0.0.1:8765/mcp`입니다.
+- 이미지 상단 MCP와 Video Editor의 MCP 탭에서 동일한 설정 창을 사용합니다. 주소·포트·Bearer 토큰·시작/중지·상태·로그·Codex/Gemini CLI 설정 반영을 공통으로 관리합니다.
+- 기존 MCP DB를 보존하며 공통 DB → 영상 DB → 이미지 DB 순으로 설정을 이어받습니다. 이미지 전용 기본 포트 8766은 8765로 통합하고 사용자 지정 포트는 유지합니다. 설정 반영 버튼을 누를 때 기존 클라이언트 파일을 백업하고 앱의 이전 두 항목을 하나로 정리합니다. 다른 서버·전역 설정과 선택된 기존 정책을 유지합니다.
+- 이미지 작업 탭·레이어·텍스트·캔버스·미리보기·PNG/PSD 저장을 MCP로 조작할 수 있습니다. 영상 프로젝트·슬라이드·타임라인·렌더링과 기존 편집 기능은 유지합니다.
+- 기존 계정·사용량·Memo·키워드·설정·자동화·즐겨찾기·웹/AI·시계·전원 기능과 FFmpeg 9.1 포함 구성을 유지합니다.
+
+ZIP 전체를 압축 해제한 뒤 `CodeFeel AI Office.exe` 또는 같은 폴더의 상대경로 바로가기로 실행하세요. Windows 10/11 x64, Java 17 이상(x64), .NET Framework 4.8 이상이 필요합니다. 웹 기능에는 Edge WebView2 Runtime이 필요합니다. Java 런타임·BAT·CMD·실행용 PS1·javaw.exe 직접 실행 바로가기는 포함하지 않습니다.
+
+자동 업데이트 지원 배포본은 EXE 실행 시 이 저장소의 Latest를 확인합니다. 기존 10개 파일 구성·EXE 이름·AppUserModelID `CodeFeel.AIOffice`·아이콘을 유지하며 업데이트기는 기존 배포 LNK와 작업표시줄 고정을 변경하지 않습니다. 설치 폴더를 같은 위치에 유지하세요.
+
+이번 배포에서는 컴파일·패키징·버전·해시·x64 PE·상대경로 LNK·앱 ID·아이콘·통합 MCP 클래스/리소스 포함을 검사합니다. EXE/LNK 실행·다른 PC·작업표시줄 고정·중복 방지·자동 업데이트·실제 클라이언트 이전 및 전체 편집 기능은 휴먼 테스트가 필요합니다. 개인 DB·로그인 정보·인증 토큰·편집 이미지·프로젝트는 배포하지 않습니다.
+
+MCP 사용: 이미지의 `MCP` 또는 Video Editor의 `MCP → 통합 MCP 설정 열기`에서 `설정 저장 → 사용하는 클라이언트 설정 반영 → 시작`을 진행한 뒤 Codex/Gemini CLI를 재연결합니다. 서버는 자동 시작하지 않습니다. 기존 도구 제한이 설정되어 있으면 새로운 이미지/영상 도구가 보이도록 사람이 해당 제한을 검토해야 합니다.
+
+FFmpeg 원본·라이선스·빌드 안내는 앱 JAR의 `com/codefeel/ffmpeg/`에 포함됩니다. 공급자: https://www.gyan.dev/ffmpeg/builds/ · 소스: https://github.com/FFmpeg/FFmpeg/commit/74e4393595
+
+
+배포 검사 기록: Java 소스 68개, 앱 클래스 165개, 배포 파일 10개, ZIP 51507659바이트. SHA-256: `dceaa1bf0073413f2c6ce5b2f415bc3062478b8c86cb50243fb6468fdb397ece`.
 
 ## 1.0.24 변경 사항
 

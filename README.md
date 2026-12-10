@@ -4,7 +4,27 @@ JavaFX로 만든 Windows x64용 AI 계정 연결·사용량 관리 앱의 배포
 
 [최신 배포 Release](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest) · [Releases](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
 
-현재 배포 버전은 **1.0.26**, Java 런타임을 제외한 약 50.21MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+현재 배포 버전은 **1.0.27**, Java 런타임을 제외한 약 50.27MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+
+## 1.0.27 변경 사항
+
+Apps 메뉴를 추가해 설치된 Windows 앱과 직접 등록한 EXE/LNK를 한 화면에서 관리합니다.
+
+- 앱 아이콘 격자·이름 검색·스크롤·새로고침·중복 통합과 오른쪽 아래 열기 아이콘/더블클릭 실행을 연결했습니다. 첫 조회에는 공통 로딩 안내를 표시합니다.
+- 앱 이름·실행 파일 정보로 용도를 분류하고, 사용자가 분류를 추가하거나 앱을 옮기고 분류 순서를 드래그할 수 있습니다. 분류·순서·수동 등록은 SQLite에 저장합니다.
+- 기본/사용자 분류 모두 앱이 없을 때만 삭제할 수 있습니다. 검색으로 숨겨진 앱도 삭제 제한에 포함합니다. 삭제한 기본 분류는 원래 이름으로 다시 추가하면 복원할 수 있고, 이후 해당 종류의 앱은 미분류에 표시합니다.
+- Apps 첫 진입에는 모두 접고, 분류 선택 시 해당 목록만 펼칩니다. 앱 카드 및 분류 제목 선택에 따른 상단 분류명·메뉴 체크/강조 갱신을 보완했습니다.
+- 열기 버튼은 벡터 아이콘으로 표시하고 카드 높이는 내용에 맞춰 계산하도록 변경했습니다.
+- 기존 통합 MCP·Video Editor·이미지·웹/AI·FFmpeg·계정/사용량·Memo·키워드·설정·자동화·시계·전원 기능을 유지합니다.
+
+Windows x64 GUI EXE와 같은 폴더의 EXE를 가리키는 상대경로 LNK를 제공합니다. Java 런타임·BAT·CMD·실행용 PowerShell은 포함하지 않습니다. Windows 10/11 x64, Java 17 이상(x64), .NET Framework 4.8 이상이 필요하며 웹 기능은 Edge WebView2 Runtime을 사용합니다. ZIP 전체를 고정된 로컬 폴더에 풀어 사용해 주세요.
+
+EXE 이름·AppUserModelID `CodeFeel.AIOffice`·아이콘과 기존 업데이트 시 LNK 보존 구성을 유지합니다. 같은 설치 경로에서 업데이트해야 기존 작업표시줄 고정이 유지됩니다.
+
+검증 범위: 컴파일·패키징·파일 해시·버전·상대 LNK·앱 ID·아이콘·JAR 리소스·Release 자산 메타데이터 검사. 실제 EXE/LNK 실행, Apps 목록/분류/DB/실행, 다른 PC, 작업표시줄 고정 및 자동 업데이트 동작은 휴먼 테스트 대기입니다.
+
+
+배포 검사 기록: Java 소스 73개, 앱 클래스 179개, 배포 파일 10개, ZIP 51556453바이트. SHA-256: `28698277d9c75fca5fc6b7cd62123a9d9bfa0e504796d36d733f35715a553704`.
 
 ## 1.0.26 변경 사항
 

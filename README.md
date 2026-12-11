@@ -4,7 +4,29 @@ JavaFX로 만든 Windows x64용 AI 계정 연결·사용량 관리 앱의 배포
 
 [최신 배포 Release](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest) · [Releases](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
 
-현재 배포 버전은 **1.0.27**, Java 런타임을 제외한 약 50.27MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+현재 배포 버전은 **1.0.28**, Java 런타임을 제외한 약 50.33MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+
+## 1.0.28 변경 사항
+
+웹·AI의 영역 캡쳐·녹화와 소리 저장, 이미지 레이어 키보드 이동 및 달력 메뉴를 포함한 배포입니다.
+
+- 캡쳐·녹화 왼쪽 공통 `전체 화면` 체크박스를 제공합니다. 해제 시 영역을 드래그하고 내부 이동·테두리/모서리 크기 조절 후 확인/Enter로 확정합니다. Esc는 취소입니다.
+- 전체/부분 녹화 중 실제 범위를 빨간 테두리로 표시합니다. 표시 창을 캡처에서 제외하고 중지·저장·오류 시 숨기도록 구성했습니다. 현재 소스의 Windows 네이티브 화면 캡처 경로와 기존 브라우저 캡처 대체 경로도 함께 포함했습니다. 녹화 중 범위 편집 기능은 아닙니다.
+- 웹·AI 녹화에 브라우저 소리 캡처와 AAC 합성을 추가했습니다. `소리`는 기본 체크이며 같은 WebView2 프로세스를 공유하는 다른 웹·AI 탭 소리도 포함될 수 있습니다. Windows 11 또는 Windows 빌드 20348 이상이 필요합니다. 끄면 무음 녹화입니다.
+- 부분 녹화 흔들림 원인 경로를 보완했습니다. 상태 안내를 고정 높이 한 줄로 유지하고, 시간은 초 단위로만 갱신하며 변경되지 않은 브라우저 크기/표시 상태의 반복 적용을 줄였습니다. 실제 흔들림 해소 여부는 휴먼 테스트 대기입니다.
+- 녹화 버튼은 캡쳐 버튼과 같은 크기로 표시하며 `녹화/준비/중지/저장`만 표시합니다. 시간은 상태 행에 표시합니다.
+- 이미지의 선택 레이어는 방향키 10px, Shift+방향키 1px 이동과 실행 취소/다시 실행을 지원합니다. 글자·숫자 입력 및 다른 컨트롤의 방향키 동작을 유지하도록 구성했습니다.
+- Memo 아래 달력 메뉴, 블로그 아래 최상위 설정 메뉴, 웹·AI 현재 URL 복사 및 복사 완료 레이어 팝업을 포함합니다.
+- 기존 Apps·통합 MCP·Video Editor·이미지/PSD·FFmpeg·계정/사용량·Memo·키워드·자동화·시계·전원 기능을 유지합니다.
+
+Windows x64 GUI EXE + 같은 폴더 EXE를 가리키는 상대경로 LNK 구성입니다. Java 런타임·BAT·CMD·실행용 PowerShell은 포함하지 않습니다. Java 17 이상(x64)·.NET Framework 4.8 이상, 웹 사용 시 Edge WebView2 Runtime이 필요합니다. ZIP 전체를 고정된 로컬 폴더에 풀어 사용해 주세요.
+
+EXE 이름·AppUserModelID `CodeFeel.AIOffice`·아이콘과 기존 자동 업데이트 시 LNK 보존 구성을 유지합니다. 기존 작업표시줄 고정을 유지하려면 설치 경로와 EXE 이름을 유지해야 합니다.
+
+검증 범위는 컴파일·패키징·파일 해시·버전·상대 LNK·앱 ID·아이콘·JAR 리소스 및 Release 자산 메타데이터 검사입니다. 실제 EXE/LNK 실행, 다른 PC Java 탐색, 작업표시줄 고정·중복 방지·자동 업데이트와 편집/녹화 기능 검증은 휴먼 테스트 대기입니다. AI는 앱·FFmpeg·MCP 서버를 실행하지 않았습니다.
+
+
+배포 검사 기록: Java 소스 76개, 앱 클래스 185개, 배포 파일 10개, ZIP 51638590바이트. SHA-256: `f88bc4deec3429dbf94e1b03c2d754b1d4d6669d6cf3164939ca7dd7ed42a786`.
 
 ## 1.0.27 변경 사항
 

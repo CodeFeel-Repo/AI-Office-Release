@@ -4,7 +4,27 @@ JavaFX로 만든 Windows x64용 AI 계정 연결·사용량 관리 앱의 배포
 
 [최신 배포 Release](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest) · [Releases](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
 
-현재 배포 버전은 **1.0.28**, Java 런타임을 제외한 약 50.33MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+현재 배포 버전은 **1.0.29**, Java 런타임을 제외한 약 50.38MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+
+## 1.0.29 변경 사항
+
+## 카드뉴스 제작과 이미지 영역 편집
+
+- **AI 작업실 → 카드뉴스**에서 표지와 본문을 합쳐 1~20장을 만들 수 있습니다. 세 가지 테마로 제목, 본문, 이미지와 페이지 순서를 편집하고 결과를 미리 볼 수 있습니다.
+- 유튜브 커뮤니티·블루스카이용 정사각형과 스레드·인스타그램용 세로형 JPG를 내보냅니다. 게시글은 `caption.txt`, 카드별 대체 텍스트는 `alt.txt`에서 확인하세요.
+- 통합 MCP 서버 `codefeel_office`에 카드뉴스 도구 9개를 추가했습니다. 업데이트 후 클라이언트를 다시 연결하고 `cardnews_get`으로 현재 작업을 확인하세요. 저장한 프로젝트 JSON은 MCP 작업 폴더의 이미지를 파일명으로 참조합니다.
+- **이미지 → 영역 선택**에서 선택한 이미지 레이어의 사각형 안쪽을 모자이크 처리하거나 투명하게 지울 수 있습니다. 텍스트 레이어에서 부분 삭제를 확인하면 해당 레이어를 이미지로 변환합니다. 바로 Ctrl+Z를 누르면 편집 가능한 텍스트로 돌아갑니다.
+
+## 설치와 업데이트
+
+Windows x64용 ZIP 전체를 쓰기 가능한 로컬 폴더에 풀고 `CodeFeel AI Office.exe` 또는 같은 폴더의 바로가기를 실행하세요. PC에 Java 17 이상(x64)과 .NET Framework 4.8 이상이 필요합니다. 웹 기능은 Edge WebView2 Runtime을 사용합니다.
+
+자동 업데이트를 지원하는 기존 버전은 설치 폴더에서 EXE를 실행하면 최신 버전을 확인합니다. 기존 작업표시줄 고정을 사용하려면 설치 경로와 EXE 이름을 유지하세요.
+
+배포 파일의 버전, 해시, 상대경로 바로가기, 앱 ID, 아이콘과 포함 리소스를 검사했습니다. EXE·바로가기 실행, 다른 PC의 Java 탐색, 작업표시줄 고정, 실제 자동 업데이트는 휴먼 테스트 대기 중입니다.
+
+
+배포 검사 기록: Java 소스 81개, 앱 클래스 199개, 배포 파일 10개, ZIP 51690065바이트. SHA-256: `8c933c7b5f7f301b26f09645bd55d2b2c1c37a65de900086c5db111ee5c1b175`.
 
 ## 1.0.28 변경 사항
 

@@ -1,10 +1,23 @@
 # CodeFeel AI Office · Release
 
-JavaFX로 만든 Windows x64용 AI 계정 연결·사용량 관리 앱의 배포 저장소입니다.
+Windows x64용 CodeFeel AI Office 배포 저장소입니다. [최신 정식 배포](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest) · [배포 이력](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
 
-[최신 배포 Release](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest) · [Releases](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
+**v1.0.35**부터 AI Work → AI Office에서 3D 사무실과 직원별 CLI 업무 배정을 사용할 수 있습니다. [v1.0.35 변경 내역](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/tag/v1.0.35)
 
-현재 배포 버전은 **1.0.29**, Java 런타임을 제외한 약 50.38MiB의 **EXE + 상대경로 LNK 배포본**입니다. `CodeFeel AI Office.lnk`는 같은 폴더의 EXE를 실행합니다. javaw.exe 직접 실행 바로가기·BAT·CMD·실행 설정 스크립트는 없습니다. 최신 정식 Release의 Windows x64 ZIP을 내려받으세요. EXE 자동 업데이트 기능은 1.0.2부터 포함됩니다.
+## 설치와 자동 업데이트
+
+1. Windows 10/11 x64 PC에 Java 17 이상(x64)과 .NET Framework 4.8 이상을 설치합니다. 웹 기능은 Edge WebView2 Runtime을 사용합니다.
+2. 정식 Release의 Windows x64 ZIP 전체를 쓰기 가능한 로컬 폴더에 풉니다. EXE는 이 PC에 설치된 Java를 찾습니다.
+3. 같은 폴더의 CodeFeel AI Office.exe 또는 CodeFeel AI Office.lnk를 실행합니다. 작업표시줄에 고정하려면 실행 중인 아이콘을 우클릭합니다.
+4. 기존 설치는 EXE 실행 시 새 정식 배포를 확인합니다. 작업표시줄 고정을 유지하려면 설치 경로와 EXE 이름을 그대로 사용합니다.
+
+배포 ZIP에는 EXE, 상대경로 LNK, 앱 JAR, 라이브러리, 안내문, 라이선스, 업데이트 검증 목록이 들어 있습니다. Java 런타임은 사용자 PC에 따로 설치합니다.
+
+## AI Office 사용
+
+Home에서 Codex 또는 Antigravity CLI 계정을 연결합니다. AI Work → AI Office에서 직원을 고르고 업무를 입력합니다. 여러 직원을 선택하면 각 역할에 맞는 결과를 업무 기록에서 확인할 수 있습니다.
+
+## 이전 배포 안내
 
 ## 1.0.29 변경 사항
 
@@ -395,3 +408,4 @@ AI-Office_Release/
 - Home 막대는 사용한 비율, 자동화 원형은 남은 비율입니다. 원형은 확인된 한도 중 가장 낮은 잔여 비율을 표시하며 조회 불가는 `—`로 구분합니다.
 
 컴파일·패키징·PE 형식·파일 및 바로가기 메타데이터 확인만 수행했습니다. AI는 EXE·앱·CLI 실행·로그인·전원 명령·자동 기능 테스트를 수행하지 않았습니다. 다른 PC에서의 앱 표시·계정 연결·사용량 조회와 폴더 이동 후 EXE·LNK 실행은 사용자가 직접 확인하세요.
+

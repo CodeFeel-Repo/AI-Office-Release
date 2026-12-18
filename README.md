@@ -2,7 +2,7 @@
 
 Windows x64용 CodeFeel AI Office 배포 저장소입니다. [최신 정식 배포](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest) · [배포 이력](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
 
-**v1.0.35**부터 AI Work → AI Office에서 3D 사무실과 직원별 CLI 업무 배정을 사용할 수 있습니다. [v1.0.35 변경 내역](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/tag/v1.0.35)
+**v1.0.36**에서는 AI Office에 직원 추가·삭제, 직원별 직접 배정, 참고 이미지 첨부 및 카드뉴스 PNG 저장을 제공합니다. [v1.0.36 변경 내역](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/tag/v1.0.36)
 
 ## 설치와 자동 업데이트
 
@@ -15,7 +15,7 @@ Windows x64용 CodeFeel AI Office 배포 저장소입니다. [최신 정식 배�
 
 ## AI Office 사용
 
-Home에서 Codex 또는 Antigravity CLI 계정을 연결합니다. AI Work → AI Office에서 직원을 고르고 업무를 입력합니다. 여러 직원을 선택하면 각 역할에 맞는 결과를 업무 기록에서 확인할 수 있습니다.
+Home에서 Codex 또는 Antigravity CLI 계정을 연결합니다. AI Work → AI Office에서 직원을 선택하고 업무를 입력합니다. 직원별 직접 배정으로 업무를 나누고 이미지 첨부로 참고 자료를 선택할 수 있습니다. 카드뉴스 장수와 `파일 형식: PNG`를 지정하면 1080×1080 결과가 업무 기록에 표시됩니다. 파일명은 `yyyyMMddHHmmss.png` 형식이며, 글꼴은 Noto Sans KR을 우선 사용합니다.
 
 ## 이전 배포 안내
 

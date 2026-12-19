@@ -2,7 +2,7 @@
 
 Windows x64용 CodeFeel AI Office 배포 저장소입니다. [최신 정식 배포](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest) · [배포 이력](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
 
-**v1.0.36**에서는 AI Office에 직원 추가·삭제, 직원별 직접 배정, 참고 이미지 첨부 및 카드뉴스 PNG 저장을 제공합니다. [v1.0.36 변경 내역](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/tag/v1.0.36)
+**v1.0.37**에서는 Sheets 오른쪽에 CLI 대화를 추가하고 AI Office의 Codex로 카드 전체를 생성할 수 있습니다. [v1.0.37 변경 내역](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/tag/v1.0.37)
 
 ## 설치와 자동 업데이트
 
@@ -15,7 +15,12 @@ Windows x64용 CodeFeel AI Office 배포 저장소입니다. [최신 정식 배�
 
 ## AI Office 사용
 
-Home에서 Codex 또는 Antigravity CLI 계정을 연결합니다. AI Work → AI Office에서 직원을 선택하고 업무를 입력합니다. 직원별 직접 배정으로 업무를 나누고 이미지 첨부로 참고 자료를 선택할 수 있습니다. 카드뉴스 장수와 `파일 형식: PNG`를 지정하면 1080×1080 결과가 업무 기록에 표시됩니다. 파일명은 `yyyyMMddHHmmss.png` 형식이며, 글꼴은 Noto Sans KR을 우선 사용합니다.
+Home에서 Codex 또는 Antigravity CLI 계정을 연결합니다. AI Work → AI Office에서 직원을 선택하고 업무를 입력합니다. 직원별 직접 배정으로 업무를 나누고 이미지 첨부로 참고 자료를 선택할 수 있습니다. 카드뉴스 장수와 `파일 형식: PNG`를 지정합니다. 내장 이미지 생성을 사용하는 Codex 업무는 카드 한 장 전체를 생성하고, 앱에서 장수를 확인해 1080×1080 PNG로 저장합니다. 파일명은 `yyyyMMddHHmmss.png` 형식입니다.
+
+## Sheets CLI 대화
+
+블로그 → Sheets 오른쪽에서 Home에 연결한 CLI 모델을 선택합니다. 셀 값을 보내려면 범위를 선택하고 **선택 셀 포함**을 체크합니다. Enter로 전송하고 Shift+Enter로 줄을 바꿉니다. 이미지 입력을 지원하는 모델에는 Ctrl+V로 이미지를 붙여 프롬프트와 함께 보낼 수 있습니다. 메시지와 이미지는 우클릭으로 복사합니다. 시트 편집과 XLSX 사본 저장은 제안을 확인한 뒤 적용합니다.
+
 
 ## 이전 배포 안내
 

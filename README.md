@@ -2,7 +2,7 @@
 
 Windows x64용 CodeFeel AI Office 배포 저장소입니다. [최신 정식 배포](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest) · [배포 이력](https://github.com/CodeFeel-Repo/AI-Office-Release/releases) · [소스 프로젝트](https://github.com/CodeFeel-Repo/AI-Office)
 
-**v1.0.37**에서는 Sheets 오른쪽에 CLI 대화를 추가하고 AI Office의 Codex로 카드 전체를 생성할 수 있습니다. [v1.0.37 변경 내역](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/tag/v1.0.37)
+**v1.0.39**에서는 Sheets의 시트 이미지 삽입·이동·크기 조절·복사·잘라내기·붙여넣기·삭제를 지원합니다. [v1.0.39 변경 내역](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/tag/v1.0.39) · [Windows x64 ZIP 다운로드](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/download/v1.0.39/AI-Office-Release-1.0.39-windows-x64.zip)
 
 ## 설치와 자동 업데이트
 
@@ -13,14 +13,25 @@ Windows x64용 CodeFeel AI Office 배포 저장소입니다. [최신 정식 배�
 
 배포 ZIP에는 EXE, 상대경로 LNK, 앱 JAR, 라이브러리, 안내문, 라이선스, 업데이트 검증 목록이 들어 있습니다. Java 런타임은 사용자 PC에 따로 설치합니다.
 
-## AI Office 사용
+## AI Work · AI Office
 
-Home에서 Codex 또는 Antigravity CLI 계정을 연결합니다. AI Work → AI Office에서 직원을 선택하고 업무를 입력합니다. 직원별 직접 배정으로 업무를 나누고 이미지 첨부로 참고 자료를 선택할 수 있습니다. 카드뉴스 장수와 `파일 형식: PNG`를 지정합니다. 내장 이미지 생성을 사용하는 Codex 업무는 카드 한 장 전체를 생성하고, 앱에서 장수를 확인해 1080×1080 PNG로 저장합니다. 파일명은 `yyyyMMddHHmmss.png` 형식입니다.
+**Home**에서 Codex 또는 Antigravity CLI 계정을 연결합니다. **AI Work → AI Office**에서 노드를 추가하고 각 노드에 모델과 업무 프롬프트를 설정합니다. **흐름 실행**을 누르면 연결된 순서대로 실행되며, 오른쪽 **실행 로그**에서 노드별 입력과 출력을 확인할 수 있습니다. 노드와 결과는 앱이 실행되는 동안 메모리에 보관합니다.
+
+## AI Work · AI Office Back
+
+Home에서 Codex 또는 Antigravity CLI 계정을 연결합니다. **AI Work → AI Office Back**에서 직원을 선택하고 업무를 입력합니다. 직원별 직접 배정으로 업무를 나누고 이미지 첨부로 참고 자료를 선택할 수 있습니다. 카드뉴스 장수와 `파일 형식: PNG`를 지정합니다. 내장 이미지 생성을 사용하는 Codex 업무는 카드 한 장 전체를 생성하고, 앱에서 장수를 확인해 1080×1080 PNG로 저장합니다. 파일명은 `yyyyMMddHHmmss.png` 형식입니다.
 
 ## Sheets CLI 대화
 
 블로그 → Sheets 오른쪽에서 Home에 연결한 CLI 모델을 선택합니다. 셀 값을 보내려면 범위를 선택하고 **선택 셀 포함**을 체크합니다. Enter로 전송하고 Shift+Enter로 줄을 바꿉니다. 이미지 입력을 지원하는 모델에는 Ctrl+V로 이미지를 붙여 프롬프트와 함께 보낼 수 있습니다. 메시지와 이미지는 우클릭으로 복사합니다. 시트 편집과 XLSX 사본 저장은 제안을 확인한 뒤 적용합니다.
 
+
+## Sheets 이미지 편집
+
+- **삽입 → 이미지 추가…**에서 이미지 파일을 열 수 있습니다. CLI에서는 이미지를 붙여넣고 첨부 이미지를 B2에 추가해 달라고 요청한 뒤 **제안 적용**을 누릅니다.
+- 그림 본체를 끌어 이동하고, 오른쪽 아래 손잡이를 끌어 크기를 조절합니다.
+- 선택한 그림을 Ctrl+C로 복사하거나 Ctrl+X로 잘라냅니다. 대상 셀을 선택하고 Ctrl+V로 붙여넣습니다. 선택한 그림은 Delete로 삭제합니다.
+- 이미지와 배치는 XLSX에 저장됩니다. 실제 앱 동작은 휴먼 테스트로 확인합니다.
 
 ## 이전 배포 안내
 

@@ -1,51 +1,51 @@
-{
-  "schema": 1,
-  "version": "1.0.29",
-  "files": [
-    {
-      "path": "CodeFeel AI Office.exe",
-      "size": 59904,
-      "sha256": "9854cd5aea6e98a924fa899b6c36f1b4949ba2ed5ea39fe7ab64b8236f528f1a"
-    },
-    {
-      "path": "CodeFeel AI Office.lnk",
-      "size": 798,
-      "sha256": "d86efb81daef7d2a1c78c3c6db7b9ceb55cdf6f58bcd992533264e6a2013d8a7"
-    },
-    {
-      "path": "CodeFeel-AI-Office.jar",
-      "size": 43228349,
-      "sha256": "23f9e8ee1b1add4140d702b165d2276b052006ba4eea376a314690755cf93e83"
-    },
-    {
-      "path": "Gson-LICENSE.txt",
-      "size": 11358,
-      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
-    },
-    {
-      "path": "lib/gson-2.11.0.jar",
-      "size": 298435,
-      "sha256": "57928d6e5a6edeb2abd3770a8f95ba44dce45f3b23b7a9dc2b309c581552a78b"
-    },
-    {
-      "path": "lib/javafx/javafx-base-17.0.17-win.jar",
-      "size": 746012,
-      "sha256": "6cbc59d9c0f669114b3be46c27402357415a879a5b6cac93b89d1ad32096bb91"
-    },
-    {
-      "path": "lib/javafx/javafx-controls-17.0.17-win.jar",
-      "size": 2551599,
-      "sha256": "d25966c2d3bc47bcb0a50cbb3c232d4b31803bc71e2cb105baf66855a61ce25c"
-    },
-    {
-      "path": "lib/javafx/javafx-graphics-17.0.17-win.jar",
-      "size": 5910882,
-      "sha256": "619e316b989d72d583a3172a24603b2bb81d1e75e3c8af68632f3c5c95480a77"
-    },
-    {
-      "path": "README.txt",
-      "size": 22735,
-      "sha256": "1ad033faf6ef0673cb2038ccf6b7aa1bd05b72e33bd6eb81dfb75e5d7752a5a7"
-    }
-  ]
+﻿{
+    "schema":  1,
+    "version":  "1.0.41",
+    "files":  [
+                  {
+                      "path":  "CodeFeel AI Office.exe",
+                      "size":  59904,
+                      "sha256":  "bc448f3fe587120e10d1d610533ac938ceb88af1956107cfe6193d26bd6fe929"
+                  },
+                  {
+                      "path":  "CodeFeel AI Office.lnk",
+                      "size":  798,
+                      "sha256":  "0d3dd0ae88dd31157502be7369ba59ed506d362378611603e9f0e9e3c9e41530"
+                  },
+                  {
+                      "path":  "CodeFeel-AI-Office.jar",
+                      "size":  63096742,
+                      "sha256":  "14afb938215758ef369291c11d732d0a3c883fbf5e0f64ad64eae7b64b87286c"
+                  },
+                  {
+                      "path":  "Gson-LICENSE.txt",
+                      "size":  11358,
+                      "sha256":  "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+                  },
+                  {
+                      "path":  "lib/gson-2.11.0.jar",
+                      "size":  298435,
+                      "sha256":  "57928d6e5a6edeb2abd3770a8f95ba44dce45f3b23b7a9dc2b309c581552a78b"
+                  },
+                  {
+                      "path":  "lib/javafx/javafx-base-17.0.17-win.jar",
+                      "size":  746012,
+                      "sha256":  "6cbc59d9c0f669114b3be46c27402357415a879a5b6cac93b89d1ad32096bb91"
+                  },
+                  {
+                      "path":  "lib/javafx/javafx-controls-17.0.17-win.jar",
+                      "size":  2551599,
+                      "sha256":  "d25966c2d3bc47bcb0a50cbb3c232d4b31803bc71e2cb105baf66855a61ce25c"
+                  },
+                  {
+                      "path":  "lib/javafx/javafx-graphics-17.0.17-win.jar",
+                      "size":  5910882,
+                      "sha256":  "619e316b989d72d583a3172a24603b2bb81d1e75e3c8af68632f3c5c95480a77"
+                  },
+                  {
+                      "path":  "README.txt",
+                      "size":  26804,
+                      "sha256":  "663b81d101e99b56129ae2a0b2520701f4a394ea806a75dffb281a37871e1fab"
+                  }
+              ]
 }

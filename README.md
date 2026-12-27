@@ -1,4 +1,15 @@
-# CodeFeel AI Office
+# CodeFeel AI Office | Windows AI 업무 자동화와 네이버 카페 글쓰기
+
+Windows x64용 데스크톱 앱에서 AI 워크플로우, 카드뉴스, 영상 편집, 이미지 일괄 크기 조정, 네이버 카페 발행을 사용할 수 있습니다.
+
+[Windows x64 최신 버전 다운로드](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest)
+
+## v1.0.46 · Share 이미지 에셋과 네이버 카페 발행
+
+대표 폴더의 이미지를 썸네일로 찾아 크기를 일괄 변경하거나 메타데이터를 확인할 수 있습니다. 저장한 콘텐츠를 선택해 즉시 발행하거나 예약할 수 있습니다.
+
+[v1.0.46 변경 내역](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/tag/v1.0.46)
+
 
 이 소스의 버전은 **v1.0.44**입니다. Windows x64 배포 ZIP과 변경 내역은 [GitHub 최신 Release](https://github.com/CodeFeel-Repo/AI-Office-Release/releases/latest)에서 확인할 수 있습니다.
 
